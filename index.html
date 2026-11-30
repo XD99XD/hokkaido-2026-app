@@ -162,7 +162,7 @@
 
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; font-size: 10pt; padding-bottom: 0 !important; }
-      #snow-canvas, #main-tabbar, #mobile-bottom-nav, #toast-box, #ios-install-banner, #checkin-modal, .no-print { display: none !important; }
+      #snow-canvas, #main-tabbar, #mobile-bottom-nav, #toast-box, #ios-install-banner, #checkin-modal, #jp-card-modal, .no-print { display: none !important; }
       .tab-panel { display: block !important; margin-bottom: 24px; }
       #hero-cards-wrap { display: grid !important; }
       .snow-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
@@ -197,6 +197,32 @@
         <a id="modal-hotel-map" href="#" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-sapporo-900 hover:bg-sapporo-800 text-white font-extrabold text-sm text-center transition">
           📍 導航去飯店 ↗
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 緊急日文大字出示卡 Modal（直接給日本人看！） -->
+  <div id="jp-card-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-sapporo-950/90 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) closeJpModal()">
+    <div class="w-full max-w-lg rounded-3xl bg-white text-sapporo-900 p-6 shadow-2xl border-4 border-rose-500 space-y-4 fade-in-up">
+      <div class="flex items-center justify-between">
+        <span id="jp-modal-tag" class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">🆘 日文求救卡</span>
+        <button type="button" onclick="closeJpModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-base">✕</button>
+      </div>
+      <div class="rounded-2xl bg-sapporo-950 text-white p-5 sm:p-6 space-y-3">
+        <div id="jp-modal-jp" class="text-2xl sm:text-3xl font-extrabold leading-relaxed tracking-wide text-white"></div>
+        <div id="jp-modal-kana" class="text-xs sm:text-sm font-bold text-ice-300 leading-relaxed"></div>
+      </div>
+      <div class="rounded-xl bg-amberwarm-50 border border-amberwarm-300 px-4 py-3 space-y-1">
+        <div id="jp-modal-zh" class="text-sm font-extrabold text-sapporo-900"></div>
+        <div id="jp-modal-romaji" class="text-xs font-mono text-slate-600"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="copyJpModal()" class="py-3 rounded-xl bg-amberwarm-400 hover:bg-amberwarm-300 text-sapporo-950 font-extrabold text-sm transition">
+          📋 複製日文
+        </button>
+        <button type="button" onclick="closeJpModal()" class="py-3 rounded-xl bg-sapporo-900 hover:bg-sapporo-800 text-white font-extrabold text-sm transition">
+          關閉視窗
+        </button>
       </div>
     </div>
   </div>
@@ -249,7 +275,7 @@
             <button type="button" onclick="setCurrency('JPY')" id="btn-curr-JPY" class="px-2.5 py-1 rounded-lg font-extrabold transition">JPY</button>
           </div>
 
-          <!-- 一鍵複製貼 LINE 給女友 -->
+          <!-- 一鍵複製貼 LINE 給蝦寶獸 -->
           <button type="button" onclick="exportLineSummary()"
                   class="inline-flex items-center gap-1 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold bg-amberwarm-400 hover:bg-amberwarm-300 text-sapporo-950 transition shadow-sm">
             📤 貼 LINE
@@ -357,30 +383,38 @@
   </header>
 
   <!-- =========================================================
-       桌機／平板版五大分頁固定導覽列（Sticky 5-Tab Navigation）
+       桌機／平板版七大分頁固定導覽列（Sticky 7-Tab Navigation）
        ========================================================= -->
   <nav id="main-tabbar" class="hidden md:block sticky top-0 z-40 sticky-glass shadow-sm no-print">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" onclick="switchTab('itinerary')" id="tab-btn-itinerary"
-                class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
           🗓️ 每日行程
         </button>
+        <button type="button" onclick="switchTab('packing')" id="tab-btn-packing"
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          🎒 必帶物品
+        </button>
         <button type="button" onclick="switchTab('gear')" id="tab-btn-gear"
-                class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
-          🎿 滑雪裝備指南
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          🎿 滑雪裝備
         </button>
         <button type="button" onclick="switchTab('keiba')" id="tab-btn-keiba"
-                class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
           🐎 賽馬攻略
         </button>
         <button type="button" onclick="switchTab('map')" id="tab-btn-map"
-                class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
           🗺️ 地圖與口袋名單
         </button>
         <button type="button" onclick="switchTab('budget')" id="tab-btn-budget"
-                class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
           ✅ 預訂與預算
+        </button>
+        <button type="button" onclick="switchTab('emergency')" id="tab-btn-emergency"
+                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+          🆘 緊急聯絡＆日文
         </button>
       </div>
     </div>
@@ -414,6 +448,90 @@
     </section>
 
     <!-- =======================================================
+         分頁 2：🎒 雙人必帶物品清單（各自打勾＋隨時新增）
+         ======================================================= -->
+    <section id="panel-packing" class="tab-panel hidden space-y-5 sm:space-y-6 fade-in-up">
+      <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-ice-600 uppercase tracking-wider">DUAL PACKING CHECKLIST</div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-sapporo-900 mt-0.5">🎒 北海道冬日必帶物品清單（雙人獨立勾選）</h2>
+            <p class="text-xs text-slate-500 mt-1">兩個人可各自打勾確認，隨時新增自訂物品；自動存檔並支援同步碼分享！</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btn-reset-pack" onclick="handleResetPacking()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+              重置預設清單
+            </button>
+          </div>
+        </div>
+
+        <!-- 雙人獨立進度條＋姓名自訂 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-sky-50/80 border border-sky-200 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base">👨</span>
+                <input id="pack-name-p1" type="text" maxlength="10" oninput="setPackPersonName('p1', this.value)"
+                       class="w-24 px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-xs font-extrabold text-sapporo-900 focus:outline-none focus:border-ice-500" />
+              </div>
+              <span id="pack-stat-p1" class="text-xs font-mono font-extrabold text-sky-700">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-sky-200">
+              <div id="pack-bar-p1" class="h-full bg-gradient-to-r from-sky-500 to-ice-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base">👩</span>
+                <input id="pack-name-p2" type="text" maxlength="10" oninput="setPackPersonName('p2', this.value)"
+                       class="w-24 px-2 py-0.5 rounded-lg bg-white border border-rose-200 text-xs font-extrabold text-sapporo-900 focus:outline-none focus:border-rose-400" />
+              </div>
+              <span id="pack-stat-p2" class="text-xs font-mono font-extrabold text-rose-700">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-rose-200">
+              <div id="pack-bar-p2" class="h-full bg-gradient-to-r from-rose-500 to-amberwarm-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 新增必帶物品表單 -->
+        <form onsubmit="addPackingItem(event)" class="rounded-2xl bg-snow-100 border border-slate-200 p-3.5 space-y-2.5 no-print">
+          <div class="text-xs font-extrabold text-sapporo-900">➕ 隨時新增必帶物品</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <select id="new-pack-cat" class="sm:col-span-3 rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-ice-500">
+              <option value="doc">🛂 證件＆金錢</option>
+              <option value="warm">🧤 保暖＆滑雪</option>
+              <option value="tech">🔌 3C＆電器</option>
+              <option value="misc">💊 藥品＆雜物</option>
+            </select>
+            <input id="new-pack-name" type="text" placeholder="物品名稱（例如：隱形眼鏡、拍立得底片、腳架）..."
+                   class="sm:col-span-4 rounded-xl bg-white border border-slate-300 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-ice-500" />
+            <input id="new-pack-note" type="text" placeholder="備註（選填，如：放隨身行李）"
+                   class="sm:col-span-3 rounded-xl bg-white border border-slate-300 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-ice-500" />
+            <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sapporo-900 hover:bg-sapporo-800 text-amberwarm-300 transition">
+              ＋ 新增
+            </button>
+          </div>
+        </form>
+
+        <!-- 分類篩選列 -->
+        <div class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" onclick="setPackFilter('all')" id="pkf-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition">全部</button>
+          <button type="button" onclick="setPackFilter('unchecked')" id="pkf-unchecked" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">⏳ 尚有人未勾</button>
+          <button type="button" onclick="setPackFilter('doc')" id="pkf-doc" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🛂 證件＆金錢</button>
+          <button type="button" onclick="setPackFilter('warm')" id="pkf-warm" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🧤 保暖＆滑雪</button>
+          <button type="button" onclick="setPackFilter('tech')" id="pkf-tech" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🔌 3C＆電器</button>
+          <button type="button" onclick="setPackFilter('misc')" id="pkf-misc" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">💊 藥品＆雜物</button>
+        </div>
+
+        <!-- 必帶物品雙人勾選清單渲染區 -->
+        <div id="packing-list-container" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
          分頁 2：🎿 滑雪裝備選購指南
          ======================================================= -->
     <section id="panel-gear" class="tab-panel hidden space-y-5 sm:space-y-6 fade-in-up">
@@ -436,7 +554,7 @@
             <div class="text-xs text-slate-700 space-y-1 leading-relaxed">
               <div>🕒 <strong>營業至 21:00</strong>｜附設大型免費停車場</div>
               <div>🚗 <strong>動線超順</strong>：12/6 從道東十勝川回札幌進市區前直接順路停靠！</div>
-              <div>🛍️ <strong>一次買齊</strong>：1F 買女友 HOKA 鞋 ＋ 2F 滑雪配件區（雪鏡、手套、護具、雪襪）。</div>
+              <div>🛍️ <strong>一次買齊</strong>：1F 買蝦寶獸 HOKA 鞋 ＋ 2F 滑雪配件區（雪鏡、手套、護具、雪襪）。</div>
             </div>
             <div class="rounded-xl bg-amberwarm-100/70 border border-amberwarm-300 px-3 py-2 text-xs font-bold text-sapporo-900">
               💰 必用省錢公式：<strong>外國人退稅 10% ＋ Alpen 5% 優惠券</strong>（折完 CP 值直接叫板台灣迪卡儂！）
@@ -463,26 +581,7 @@
         </div>
       </div>
 
-      <!-- 2. 迪卡儂 Travel 500 外套實戰結論卡片 -->
-      <div class="rounded-3xl bg-gradient-to-r from-amberwarm-50 via-amberwarm-100/70 to-amberwarm-50 border-2 border-amberwarm-400 p-4 sm:p-6 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-sapporo-900 text-amberwarm-300 text-xs font-extrabold">🧥 外套終極解答</span>
-          <h2 class="text-base sm:text-xl font-extrabold text-sapporo-900">已經有迪卡儂 Travel 500 外套，還要買新雪衣嗎？</h2>
-        </div>
-
-        <div class="rounded-2xl bg-white/90 border border-amberwarm-300 p-4 space-y-2.5">
-          <div class="text-sm sm:text-lg font-extrabold text-rose-700">
-            ✅ 結論：不要為了這 1 天滑雪買新雪衣！穿 Travel 500 去北海道觀光 ＋ 12/7 手稻雪場現場租「雪衣雪褲全套（Full Set）」最划算！
-          </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5 leading-relaxed">
-            <li><strong>觀光完全夠格</strong>：Travel 500 三合一外套具備防水防風與羽絨保暖，在札幌逛街、富良野看點燈、十勝吹風都綽綽有餘。</li>
-            <li><strong>別穿它直接上雪場</strong>：一般旅遊外套沒有<strong>腰部防雪裙</strong>（摔倒雪會直接灌進肚子融化濕冷）、沒有<strong>袖口感應雪票袋</strong>，且摔倒若不小心割到雪板鋼邊，劃破自己的好外套會非常心痛。</li>
-            <li><strong>現場租最省錢省空間</strong>：一件像樣的雪衣動輒 ¥15,000–¥30,000，回台灣幾乎穿不到又極佔行李箱；手稻現場租全套，滑完直接還掉兩手空空上飛機！</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 3. 品牌推薦＆預算 vs 迪卡儂 CP 值互動清單 -->
+      <!-- 2. 品牌推薦＆預算 vs 迪卡儂 CP 值互動清單 -->
       <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-5">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
@@ -881,23 +980,42 @@
         <div id="map-station-info" class="rounded-2xl bg-snow-50 border border-ice-300/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></div>
       </div>
 
-      <!-- 彈性口袋名單 -->
-      <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-5">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <!-- 彈性口袋名單（已查核營業＆預訂標註） -->
+      <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="space-y-3">
           <div>
-            <div class="text-xs font-extrabold text-amberwarm-600 uppercase tracking-wider">FLEXIBLE POCKET LIST</div>
-            <h2 class="text-lg sm:text-2xl font-extrabold text-sapporo-900 mt-0.5">🎮 彈性口袋名單（不綁時間・隨時插空檔）</h2>
-            <p class="text-xs text-slate-500 mt-1">勾選「加入自訂清單」會自動存檔，並同步附在「📤 貼 LINE」中。</p>
+            <div class="text-xs font-extrabold text-amberwarm-600 uppercase tracking-wider">VERIFIED FOOD & FLEXIBLE POCKET LIST</div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-sapporo-900 mt-0.5">🍜 各區美食＆彈性口袋名單（已核實營業＋預訂標註）</h2>
+            <p class="text-xs text-slate-500 mt-1">收錄札幌、富良野、帶廣、小樽順路拉麵／湯咖哩／名店與夾娃娃據點，清楚標示定休日與是否需要預訂。</p>
           </div>
+
+          <!-- 區域篩選 -->
           <div class="flex flex-wrap items-center gap-1.5 no-print">
-            <button type="button" onclick="setPocketFilter('all')" id="pf-all" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">全部</button>
-            <button type="button" onclick="setPocketFilter('arcade')" id="pf-arcade" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🌀 夾娃娃＆陀螺</button>
-            <button type="button" onclick="setPocketFilter('sight')" id="pf-sight" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🏛️ 札幌景點</button>
-            <button type="button" onclick="setPocketFilter('shop')" id="pf-shop" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🛍️ 購物補貨</button>
-            <button type="button" onclick="setPocketFilter('market')" id="pf-market" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🦀 市場美食</button>
+            <span class="text-[11px] font-extrabold text-slate-500 mr-1">📍 區域：</span>
+            <button type="button" onclick="setPocketRegion('all')" id="pr-all" class="px-2.5 py-1 rounded-xl text-xs font-extrabold transition">全部區域</button>
+            <button type="button" onclick="setPocketRegion('sapporo')" id="pr-sapporo" class="px-2.5 py-1 rounded-xl text-xs font-bold transition">札幌市區</button>
+            <button type="button" onclick="setPocketRegion('furano')" id="pr-furano" class="px-2.5 py-1 rounded-xl text-xs font-bold transition">富良野 (D2)</button>
+            <button type="button" onclick="setPocketRegion('obihiro')" id="pr-obihiro" class="px-2.5 py-1 rounded-xl text-xs font-bold transition">帶廣十勝 (D3)</button>
+            <button type="button" onclick="setPocketRegion('otaru')" id="pr-otaru" class="px-2.5 py-1 rounded-xl text-xs font-bold transition">小樽＆西區 (D4–5)</button>
+          </div>
+
+          <!-- 類別篩選 -->
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <span class="text-[11px] font-extrabold text-slate-500 mr-1">🏷️ 分類：</span>
+            <button type="button" onclick="setPocketFilter('all')" id="pf-all" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">全部</button>
+            <button type="button" onclick="setPocketFilter('ramen')" id="pf-ramen" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🍜 拉麵</button>
+            <button type="button" onclick="setPocketFilter('soupcurry')" id="pf-soupcurry" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🍛 湯咖哩</button>
+            <button type="button" onclick="setPocketFilter('localfood')" id="pf-localfood" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🥩 在地必吃</button>
+            <button type="button" onclick="setPocketFilter('arcade')" id="pf-arcade" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🌀 夾娃娃＆陀螺</button>
+            <button type="button" onclick="setPocketFilter('sight')" id="pf-sight" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🏛️ 景點</button>
+            <button type="button" onclick="setPocketFilter('shop')" id="pf-shop" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🛍️ 補貨</button>
+            <button type="button" onclick="setPocketFilter('market')" id="pf-market" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🦀 市場外帶</button>
+            <button type="button" onclick="setPocketFilter('reserve')" id="pf-reserve" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">📞 需/可預訂</button>
+            <button type="button" onclick="setPocketFilter('saved')" id="pf-saved" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">⭐ 已加入清單</button>
           </div>
         </div>
 
+        <div id="pocket-count-bar" class="text-xs font-bold text-slate-500"></div>
         <div id="pocket-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
@@ -1088,7 +1206,7 @@
         <div>
           <div class="text-xs font-extrabold text-purple-600 uppercase tracking-wider">SYNC & BACKUP BETWEEN PHONES</div>
           <h2 class="text-base sm:text-lg font-extrabold text-sapporo-900 mt-0.5">🔄 雙人手機同步 / 備份還原（免登入帳號）</h2>
-          <p class="text-xs text-slate-600 mt-1">換手機或想把你勾好的行程、待辦備註與預算同步給女友？點「複製同步碼」傳 LINE 給她，在下方貼上還原即可！</p>
+          <p class="text-xs text-slate-600 mt-1">換手機或想把你勾好的行程、待辦備註與預算同步給蝦寶獸？點「複製同步碼」傳 LINE 給她，在下方貼上還原即可！</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="exportSyncCode()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-sapporo-900 hover:bg-sapporo-800 text-amberwarm-300 transition">
@@ -1107,6 +1225,208 @@
         </div>
       </div>
     </section>
+
+    <!-- =======================================================
+         分頁 7：🆘 緊急聯絡資訊・突發處理 SOP・實戰日文求救卡
+         ======================================================= -->
+    <section id="panel-emergency" class="tab-panel hidden space-y-5 sm:space-y-6 fade-in-up">
+      <!-- 1. 重要緊急電話一鍵撥號 -->
+      <div class="snow-card rounded-3xl overflow-hidden border-2 border-rose-300">
+        <div class="px-4 py-5 sm:px-6 bg-gradient-to-r from-rose-700 via-rose-600 to-sapporo-900 text-white">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-extrabold uppercase tracking-wider">
+            EMERGENCY CONTACTS ・ 離線可查
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold mt-1">🆘 北海道緊急聯絡電話（點擊可直接撥打／複製）</h2>
+          <p class="text-xs sm:text-sm text-rose-100 mt-1">若手機只有純上網 eSIM 無法撥號，請善用 LINE Out / Skype / 飯店櫃檯電話或請路人協助代撥。</p>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4">
+          <!-- 最常用 4 大號碼 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-rose-50 border-2 border-rose-300 p-4 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-extrabold text-rose-700">🚨 日本報警（警察）</div>
+                <div class="text-3xl font-mono font-extrabold text-rose-800 mt-1">110</div>
+                <p class="text-xs text-slate-700 mt-1">車禍（不論多輕微必報警！）、遺失遭竊、犯罪求助。</p>
+              </div>
+              <a href="tel:110" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold text-center transition no-print">📞 直接撥打 110</a>
+            </div>
+
+            <div class="rounded-2xl bg-orange-50 border-2 border-orange-300 p-4 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-extrabold text-orange-700">🚑 救護車／火警</div>
+                <div class="text-3xl font-mono font-extrabold text-orange-800 mt-1">119</div>
+                <p class="text-xs text-slate-700 mt-1">滑雪重傷、急病昏迷、火災等需緊急救護車送醫。</p>
+              </div>
+              <a href="tel:119" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold text-center transition no-print">📞 直接撥打 119</a>
+            </div>
+
+            <div class="rounded-2xl bg-sky-50 border-2 border-sky-300 p-4 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-extrabold text-sky-800">🗣️ JNTO 24H 中文熱線</div>
+                <div class="text-lg font-mono font-extrabold text-sapporo-900 mt-1">050-3816-2787</div>
+                <p class="text-xs text-slate-700 mt-1">日本觀光局 24H <strong>繁體中文</strong>對應：看病找醫院、意外翻譯超好用！</p>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 no-print">
+                <a href="tel:05038162787" class="py-2 rounded-xl bg-sapporo-900 text-white text-xs font-extrabold text-center">📞 撥打</a>
+                <button type="button" onclick="copyText('050-3816-2787', '已複製 JNTO 24H 中文熱線')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">📋 複製</button>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amberwarm-50 border-2 border-amberwarm-400 p-4 flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="text-xs font-extrabold text-amberwarm-600">🚙 World Net 札幌營業所</div>
+                <div class="text-lg font-mono font-extrabold text-sapporo-900 mt-1">011-788-7732</div>
+                <p class="text-xs text-slate-700 mt-1">09:00–19:00｜北10條東3丁目2-45｜車禍或異常務必通報租車公司。</p>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 no-print">
+                <a href="tel:0117887732" class="py-2 rounded-xl bg-amberwarm-500 text-white text-xs font-extrabold text-center">📞 撥打</a>
+                <button type="button" onclick="copyText('011-788-7732', '已複製 World Net 札幌營業所電話')" class="py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">📋 複製</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 駐札幌辦事處（台灣駐北海道代表處）與 JAF / 醫療諮詢 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- 台灣駐札幌辦事處 -->
+            <div class="rounded-2xl bg-gradient-to-br from-sapporo-950 to-sapporo-800 text-white p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amberwarm-400 text-sapporo-950 text-[11px] font-extrabold">🇹🇼 台灣駐北海道辦事處</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=北海道札幌市中央区北4条西4丁目1番地+伊藤ビル" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-extrabold text-ice-300 hover:underline no-print">📍 Maps 導航 ↗</a>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold">台北駐日經濟文化代表處 札幌分處</h3>
+                <p class="text-xs text-slate-300 mt-1">📍 北海道札幌市中央區北4條西4丁目1番地 伊藤大樓5樓（JR 札幌站步行 3 分鐘！）</p>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-2 gap-2">
+                  <div>
+                    <div class="text-rose-300 font-extrabold">24H 急難救助專線（限緊急重大意外）</div>
+                    <div class="font-mono text-sm font-extrabold text-white">080-1460-2568 <span class="text-[11px] text-slate-300">(+81-80-1460-2568)</span></div>
+                  </div>
+                  <a href="tel:+818014602568" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-extrabold no-print">撥打</a>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-2 gap-2">
+                  <div>
+                    <div class="text-ice-300 font-bold">一般上班時間辦公室電話（護照／領務）</div>
+                    <div class="font-mono text-sm font-extrabold text-white">011-222-2930</div>
+                  </div>
+                  <a href="tel:0112222930" class="shrink-0 px-3 py-1.5 rounded-lg bg-ice-500 hover:bg-ice-400 text-sapporo-950 font-extrabold no-print">撥打</a>
+                </div>
+                <div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-2 gap-2">
+                  <div>
+                    <div class="text-amberwarm-300 font-bold">外交部全球免付費急難救助（備用）</div>
+                    <div class="font-mono text-sm font-extrabold text-white">800-0885-0885</div>
+                  </div>
+                  <button type="button" onclick="copyText('800-0885-0885', '已複製外交部急難救助專線')" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold no-print">複製</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 道路救援＆醫療諮詢 -->
+            <div class="rounded-2xl bg-snow-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+              <div class="text-xs font-extrabold text-sapporo-900">🔧 道路救援 ＆ 🏥 北海道醫療諮詢</div>
+              <div class="space-y-2.5 text-xs">
+                <div class="rounded-xl bg-white border border-slate-200 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-sapporo-900">JAF 24H 汽車道路救援（陷雪／沒電／爆胎）</div>
+                    <div class="font-mono text-sm font-extrabold text-amberwarm-600 mt-0.5">#8139 <span class="text-xs text-slate-500">或 0570-00-8139</span></div>
+                  </div>
+                  <a href="tel:#8139" class="shrink-0 px-3 py-1.5 rounded-lg bg-sapporo-900 text-amberwarm-300 font-extrabold no-print">撥打</a>
+                </div>
+
+                <div class="rounded-xl bg-white border border-slate-200 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-sapporo-900">北海道醫療諮詢（救急安心中心）</div>
+                    <div class="font-mono text-sm font-extrabold text-emerald-700 mt-0.5">#7119</div>
+                    <div class="text-[11px] text-slate-500">生病不確定要不要叫救護車、查夜間急診醫院</div>
+                  </div>
+                  <a href="tel:#7119" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-extrabold no-print">撥打</a>
+                </div>
+
+                <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+                  <div class="font-extrabold text-sapporo-900">🏠 本次 4 間飯店備忘（迷路給司機看）</div>
+                  <div class="text-[11px] text-slate-600 leading-relaxed">
+                    ・12/3：HOTEL MYSTAYS 札幌駅（北8条西4丁目15）<br/>
+                    ・12/4：ラビスタ富良野ヒルズ（朝日町5-14）<br/>
+                    ・12/5：十勝川温泉 観月苑（音更町十勝川温泉南14-2）<br/>
+                    ・12/6–8：ANAクラウンプラザホテル札幌（北3条西1丁目2-9）
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 四大緊急事件標準處理流程 SOP -->
+      <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-extrabold text-rose-600 uppercase tracking-wider">EMERGENCY ACTION SOP</div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-sapporo-900 mt-0.5">📋 突發狀況標準處理流程（冷靜照步驟做）</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl bg-amberwarm-50/80 border-2 border-amberwarm-300 p-4 space-y-2">
+            <div class="font-extrabold text-sapporo-900 text-sm sm:text-base">🚗 狀況 1：雪地自駕擦撞／打滑陷雪</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 leading-relaxed">
+              <li><strong>先保命</strong>：開雙黃燈、放三角警示牌，所有人員移到護欄外安全處（高速公路上<strong>絕對不要站在車道上</strong>）。</li>
+              <li><strong>一定要打 110 報警！</strong>：哪怕只是自己擦到雪牆或柱子，<strong>沒有警察開「事故證明」，全險一律不理賠！</strong></li>
+              <li><strong>聯絡租車公司</strong>：立刻打 World Net（<code>011-788-7732</code>）；若夜間休店則撥租車合約上的 24H 救援專線或 JAF（<code>#8139</code>）。</li>
+              <li><strong>拍照留證</strong>：拍車牌、受損處、雪地路況與對方聯絡方式，勿私下和解。</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-sky-50/80 border-2 border-sky-300 p-4 space-y-2">
+            <div class="font-extrabold text-sapporo-900 text-sm sm:text-base">⛷️ 狀況 2：手稻滑雪摔傷／突發急病</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 leading-relaxed">
+              <li><strong>雪場內求助</strong>：若疑似骨折、扭傷無法移動，請同伴到最近纜車站通知 <strong>Ski Patrol（雪場巡邏隊）</strong> 用雪橇載下山。</li>
+              <li><strong>找醫院／中文協助</strong>：緊急打 <code>119</code>；非立即危及生命可打 <strong>JNTO 24H 中文熱線（050-3816-2787）</strong> 請專員幫找可接待外國人的醫院。</li>
+              <li><strong>保險理賠必拿文件</strong>：務必向醫院索取<strong>「日文或英文診斷證明書」＋「醫療費用明細收據正本」</strong>，回台申請旅平險滑雪醫療＆健保核退！</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-rose-50/70 border-2 border-rose-200 p-4 space-y-2">
+            <div class="font-extrabold text-rose-900 text-sm sm:text-base">🛂 狀況 3：護照遺失或遭竊</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 leading-relaxed">
+              <li><strong>先去警察局（交番）報案</strong>：出示下方日文求救卡，領取<strong>「紛失届出証明書（遺失證明）」</strong>。</li>
+              <li><strong>準備證件照</strong>：在車站或超商證件照機拍 2 張大頭照，準備身分證／駕照影本與回程機票資訊。</li>
+              <li><strong>前往駐札幌辦事處</strong>：就在札幌站旁步行 3 分鐘（伊藤大樓 5F），上班時間辦理「入國證明書」或補辦護照；週末或班機急迫請先打 <code>080-1460-2568</code>。</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 p-4 space-y-2">
+            <div class="font-extrabold text-emerald-900 text-sm sm:text-base">💳 狀況 4：信用卡／手機／物品遺失</div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 leading-relaxed">
+              <li><strong>信用卡立即鎖卡</strong>：第一時間打開銀行 App 停卡／鎖定交易，再聯繫發卡銀行 24H 客服。</li>
+              <li><strong>善用日本高拾獲率</strong>：手機、錢包掉在 JR、商場或餐廳，立刻請飯店櫃檯幫忙致電該地點或最近交番查詢，尋回率非常高！</li>
+              <li><strong>大雪班機／JR 停駛</strong>：務必保留<strong>航空公司「延誤／取消證明」</strong>與額外住宿餐飲收據，以便申請旅遊不便險。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 實戰日文求救大字卡（點選放大給日本人看！） -->
+      <div class="snow-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-ice-600 uppercase tracking-wider">JAPANESE EMERGENCY PHRASE CARDS</div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-sapporo-900 mt-0.5">🗣️ 實戰日文求救卡（點一下大字全螢幕給對方看）</h2>
+            <p class="text-xs text-slate-500 mt-1">緊張說不出口沒關係，直接點卡片放大把螢幕秀給警察、店員或雪場人員看！</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <button type="button" onclick="setJpFilter('all')" id="jpf-all" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition">全部</button>
+            <button type="button" onclick="setJpFilter('car')" id="jpf-car" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🚗 車禍陷雪</button>
+            <button type="button" onclick="setJpFilter('med')" id="jpf-med" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">⛷️ 受傷就醫</button>
+            <button type="button" onclick="setJpFilter('lost')" id="jpf-lost" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🛂 遺失報案</button>
+            <button type="button" onclick="setJpFilter('gen')" id="jpf-gen" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🗣️ 萬用求助</button>
+          </div>
+        </div>
+
+        <div id="jp-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200">
@@ -1114,34 +1434,44 @@
   </footer>
 
   <!-- =========================================================
-       手機專屬底部固定導覽列（單手拇指快速切換 5 分頁）
+       手機專屬底部固定導覽列（單手拇指快速切換 7 分頁）
        ========================================================= -->
   <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bottom-nav-glass safe-bottom no-print">
-    <div class="grid grid-cols-5 px-1.5 pt-1.5 pb-1 gap-1">
+    <div class="grid grid-cols-7 px-1 pt-1.5 pb-1 gap-0.5">
       <button type="button" onclick="switchTab('itinerary', true)" id="mob-tab-itinerary"
               class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-lg leading-none">🗓️</span>
+        <span class="text-base leading-none">🗓️</span>
         <span class="text-[10px] font-extrabold mt-1">行程</span>
+      </button>
+      <button type="button" onclick="switchTab('packing', true)" id="mob-tab-packing"
+              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-base leading-none">🎒</span>
+        <span class="text-[10px] font-extrabold mt-1">必帶</span>
       </button>
       <button type="button" onclick="switchTab('gear', true)" id="mob-tab-gear"
               class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-lg leading-none">🎿</span>
+        <span class="text-base leading-none">🎿</span>
         <span class="text-[10px] font-extrabold mt-1">裝備</span>
       </button>
       <button type="button" onclick="switchTab('keiba', true)" id="mob-tab-keiba"
               class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-lg leading-none">🐎</span>
+        <span class="text-base leading-none">🐎</span>
         <span class="text-[10px] font-extrabold mt-1">賽馬</span>
       </button>
       <button type="button" onclick="switchTab('map', true)" id="mob-tab-map"
               class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-lg leading-none">🗺️</span>
-        <span class="text-[10px] font-extrabold mt-1">地圖</span>
+        <span class="text-base leading-none">🗺️</span>
+        <span class="text-[10px] font-extrabold mt-1">口袋</span>
       </button>
       <button type="button" onclick="switchTab('budget', true)" id="mob-tab-budget"
               class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-lg leading-none">✅</span>
+        <span class="text-base leading-none">✅</span>
         <span class="text-[10px] font-extrabold mt-1">預算</span>
+      </button>
+      <button type="button" onclick="switchTab('emergency', true)" id="mob-tab-emergency"
+              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+        <span class="text-base leading-none">🆘</span>
+        <span class="text-[10px] font-extrabold mt-1">緊急</span>
       </button>
     </div>
   </nav>
@@ -1464,11 +1794,196 @@
     ];
 
     /* -----------------------------------------------------------
-       4. 彈性口袋名單
+       4. 彈性口袋名單（已查證營業狀態、定休日與預訂規定）
        ----------------------------------------------------------- */
     const POCKET_SPOTS = [
+      // === 札幌市區：湯咖哩 ===
       {
-        id: 'pk-tokyu-namco', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺',
+        id: 'pk-garaku', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'ticket', bookingLabel: '🎟️ 現場抽號碼牌（不可預約）',
+        name: '湯咖哩 GARAKU 札幌本店（二條市場新址）',
+        hours: '11:30–15:00、17:00–20:30（不定休）',
+        access: '2025/10 搬至二條市場後方（南3條東2丁目6-1 B1F）',
+        highlight: '札幌超人氣和風高湯湯咖哩！晚餐約 16:30 開放現場掃 QR／抽號碼牌，離 ANA 皇冠步行約 10 分鐘。',
+        query: 'Soup Curry GARAKU 札幌市中央区南3条東2丁目6-1'
+      },
+      {
+        id: 'pk-suage', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: '湯咖哩 Suage+ 本店',
+        hours: '一–五 11:30–21:00（週四常至 20:30）｜六日 11:00–21:00｜全年無休',
+        access: '薄野・狸小路旁（南4條西5丁目 2F）',
+        highlight: '炭火炙烤帶皮雞腿串與脆甜素炸蔬菜是招牌！逛完狸小路直接上樓吃，排隊時店員會先點餐翻桌快。',
+        query: 'Soup Curry Suage+ 本店 札幌'
+      },
+      {
+        id: 'pk-treasure', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'Soup Curry Treasure（GARAKU 姊妹店）',
+        hours: '11:30–15:30、17:00–21:00（售完提早打烊）',
+        access: '狸小路附近・市區步行可達',
+        highlight: 'GARAKU 姊妹店，以濃郁蝦介海鮮湯頭＋鐵板漢堡排著稱，若 GARAKU 抽號爆滿可秒換這間！',
+        query: 'Soup Curry Treasure 札幌'
+      },
+      {
+        id: 'pk-picante', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: '湯咖哩 Picante 北13條總店',
+        hours: '11:30–22:00（週三定休｜12/3–8 全程有開！）',
+        access: '北海道大學前・離 World Net 取還車點開車約 6 分鐘',
+        highlight: '藥膳香料系湯咖哩名店，招牌「38億年之風」濃湯＋脆皮炸雞腿，12/4 取車或 12/7 還車前後超順路！',
+        query: 'Picante 北13条 札幌'
+      },
+      {
+        id: 'pk-okushiba', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'ticket', bookingLabel: '🎟️ 現場抽號碼牌（不可預約）',
+        name: '奧芝商店 站前創成寺（元祖鮮蝦湯咖哩）',
+        hours: '11:00–15:00、17:00–21:00',
+        access: '札幌站前大樓 B1（暖氣地下道直達）',
+        highlight: '每天用海量甜蝦頭熬煮的爆濃鮮蝦湯頭，冬天零下不用吹冷風就能從地下道走去吃！',
+        query: '湯咖喱 奥芝商店 站前創成寺'
+      },
+
+      // === 札幌市區：拉麵 ===
+      {
+        id: 'pk-shingen', cat: 'ramen', catLabel: '🍜 拉麵', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: '拉麵信玄 南6條店（らーめん信玄）',
+        hours: '11:00–凌晨 01:00（無休）',
+        access: '薄野西側・宵夜人氣首選',
+        highlight: '札幌排隊霸主！招牌「越後辛味噌 / 信州濃味噌」濃郁順口不死鹹，幾乎每桌必加點一份神級炒飯。',
+        query: 'らーめん信玄 南6条店 札幌'
+      },
+      {
+        id: 'pk-keyaki', cat: 'ramen', catLabel: '🍜 拉麵', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'けやき（欅）札幌味噌拉麵 薄野本店',
+        hours: '平日 10:30–凌晨 03:00｜週日 10:30–02:00（不定休）',
+        access: '薄野站步行 3 分鐘',
+        highlight: '札幌味噌拉麵元老名店，大火炒香蔬菜與濃郁味噌湯頭配 Q 彈捲麵，半夜逛完薄野宵夜必吃！',
+        query: 'にとりのけやき すすきの本店'
+      },
+      {
+        id: 'pk-sumire', cat: 'ramen', catLabel: '🍜 拉麵', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'すみれ（Sumire / 堇）薄野店',
+        hours: '11:00–24:00（年中無休）',
+        access: '薄野站步行 3 分鐘',
+        highlight: '札幌味噌拉麵傳奇老店，表面浮有一層熱燙豬油鎖住溫度，零下雪夜喝一口直接從頭暖到腳！',
+        query: 'すみれ すすきの店 札幌'
+      },
+      {
+        id: 'pk-ichigen', cat: 'ramen', catLabel: '🍜 拉麵', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'えびそば一幻 總本店（新千歲機場也有分店）',
+        hours: '總本店 11:00–凌晨 03:00（不定休）',
+        access: '薄野南7條西9丁目（另：D6 新千歲國內線 3F 拉麵道場也有分店）',
+        highlight: '爆濃甜蝦頭湯頭！推薦「そのまま（原味）」或「あじわい（加豚骨）」配蝦味飯糰，市區沒吃到機場也能補！',
+        query: 'えびそば一幻 総本店 札幌'
+      },
+
+      // === 札幌市區：在地烤肉 ===
+      {
+        id: 'pk-daruma', cat: 'localfood', catLabel: '🥩 在地必吃', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'opt', bookingLabel: '📞 7.4 分店可付費線上預訂｜其餘分店現場排隊',
+        name: '成吉思汗 達摩（だるま）炭火烤羊肉',
+        hours: '17:00–深夜（各分店至 23:00–05:00｜僅跨年休）',
+        access: '薄野商圈多間分店（本店 / 4.4 / 5.5 / 6.4 / 7.4 店）',
+        highlight: '札幌最經典無腥味生羊肉烤盤！想免排隊可上 TableCheck / KKday 搶「7.4 分店」付費預約席（約 ¥500/人）。',
+        query: '成吉思汗 だるま 札幌'
+      },
+
+      // === 富良野（D2 12/4 週五）===
+      {
+        id: 'pk-furanoya', cat: 'soupcurry', catLabel: '🍛 湯咖哩', region: 'furano', regionLabel: '富良野 (D2)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（不可預約・現金為主）',
+        name: '咖哩的富良野屋（カレーのふらのや）',
+        hours: '冬季 11:30–21:00（L.O. 20:30｜週二定休｜12/4 週五有開！）',
+        access: '富良野市弥生町1-46（免費停車・離 La Vista 開車 5 分）',
+        highlight: '富良野人氣第一湯咖哩！軟嫩帶骨雞腿＋富良野甜蔬菜，若 D2 唯我獨尊或晚餐想改吃湯咖哩首選這家。',
+        query: 'カレーのふらのや 富良野'
+      },
+      {
+        id: 'pk-shinatora', cat: 'ramen', catLabel: '🍜 拉麵', region: 'furano', regionLabel: '富良野 (D2)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'らぁめん 支那虎（富良野支那虎拉麵）',
+        hours: '11:00–20:00 中午不休（週一定休｜12/4 週五有開！）',
+        access: '富良野市幸町（免費停車・離 La Vista 步行/開車超近）',
+        highlight: '富良野排隊名店，招牌魚介豚骨「支那そば」與焦香黑蒜油醬油拉麵（こげ醤油），下午不休息超好插空檔！',
+        query: 'らぁめん支那虎 富良野'
+      },
+      {
+        id: 'pk-tomikawa', cat: 'ramen', catLabel: '🍜 拉麵', region: 'furano', regionLabel: '富良野 (D2)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場食券排隊（免預訂）',
+        name: '富川製麵所 日之出店（米其林推薦）',
+        hours: '平日 11:00–15:00、17:00–20:00（週三定休｜12/4 週五有開！）',
+        access: '富良野市日之出町（JR 富良野站步行 3 分・近 La Vista）',
+        highlight: '米其林推薦在地名店，以石臼研磨富良野產小麥現做麵條，招牌石臼中華蕎麥麵與味噌拉麵香氣迷人。',
+        query: '富川製麺所 日の出店 富良野'
+      },
+
+      // === 帶廣＆十勝（D3 12/5 週六）===
+      {
+        id: 'pk-indian', cat: 'localfood', catLabel: '🥩 在地必吃', region: 'obihiro', regionLabel: '帶廣十勝 (D3)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'インデアン咖哩（Indian Curry 帶廣まちなか店）',
+        hours: '11:00–21:00（無休｜12/5 週六有開！）',
+        access: '帶廣市區中心（西2條南10丁目・另有車站內エスタ店）',
+        highlight: '帶廣人從小吃到大的靈魂濃郁咖哩，平價又超香，連當地人都自備鍋子來外帶！吃不夠豚丼可再塞一盤。',
+        query: 'カレーショップ インデアン まちなか店 帯広'
+      },
+      {
+        id: 'pk-tonden', cat: 'localfood', catLabel: '🥩 在地必吃', region: 'obihiro', regionLabel: '帶廣十勝 (D3)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂・賣完提早關）',
+        name: '豚丼のとん田（豬肉丼 豚田）',
+        hours: '11:00–18:00 賣完打烊（週日定休｜12/5 週六有開！）',
+        access: '帶廣市東10條南17丁目（附設免費停車場）',
+        highlight: '帶廣超高人氣炭烤豚丼！可選五花（バラ）、里肌（ロース）或腰內肉（ヒレ），週六中午記得早點到避免完售。',
+        query: 'ぶた丼のとん田 帯広'
+      },
+      {
+        id: 'pk-misuzu', cat: 'ramen', catLabel: '🍜 拉麵', region: 'obihiro', regionLabel: '帶廣十勝 (D3)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（不可預約・僅收現金）',
+        name: 'らーめん みすゞ（帶廣拉麵 Misuzu）',
+        hours: '11:00–20:00 售完打烊（週三＆月2次週二休｜12/5 週六有開！）',
+        access: '帶廣廣小路商店街（西2條南8丁目20）',
+        highlight: '帶廣老字號人氣拉麵，濃郁古早味醬油與味噌拉麵深受在地人喜愛，離六花亭帶廣本店很近！',
+        query: 'らーめん みすゞ 帯広'
+      },
+
+      // === 小樽＆札幌西區（D4 12/6 週日 / D5 12/7 週一）===
+      {
+        id: 'pk-shodai', cat: 'ramen', catLabel: '🍜 拉麵', region: 'otaru', regionLabel: '小樽＆西區 (D4–5)',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
+        name: 'らーめん初代（小樽初代拉麵）',
+        hours: '11:00–19:00 售完打烊（週二定休｜12/6 日、12/7 一皆有開！）',
+        access: '小樽市住吉町14-8（近南小樽站・附停車場）',
+        highlight: '小樽 Tabelog 高分名店！主打濃郁 W 系魚介豬骨湯頭＋覆蓋保溫豬油的醬油與白味噌拉麵，冷天吃超爽。',
+        query: 'らーめん初代 小樽'
+      },
+      {
+        id: 'pk-naruto', cat: 'localfood', catLabel: '🥩 在地必吃', region: 'otaru', regionLabel: '小樽＆西區 (D4–5)',
+        bookingType: 'opt', bookingLabel: '📞 可事先預訂（亦可現場抽號・270席翻桌快）',
+        name: '若雞時代なると 本店（鳴門半身炸雞）',
+        hours: '11:00–21:00（L.O. 20:30｜全年無休）',
+        access: '小樽市稻穗3丁目16-13（近小樽站・附停車場）',
+        highlight: '小樽必吃靈魂美食！外皮酥脆爆汁的整隻半身炸雞配定食或壽司，座位多也可先致電 (+81-134-32-3280) 預訂。',
+        query: '若鶏時代なると 本店 小樽'
+      },
+      {
+        id: 'pk-masazushi', cat: 'localfood', catLabel: '🥩 在地必吃', region: 'otaru', regionLabel: '小樽＆西區 (D4–5)',
+        bookingType: 'must', bookingLabel: '🚨 強烈建議提前預訂（官網 / TableCheck / Tabelog）',
+        name: '小樽政壽司 本店（おたる政寿司）',
+        hours: '11:00–15:00、17:00–21:00（週三定休｜12/6 週日有開！）',
+        access: '小樽壽司屋通（花園1丁目1-1）',
+        highlight: '《將太的壽司》原型 80 年老字號！海膽、鮭魚卵與當季握壽司極鮮，沒訂位現場常排超久，若決定去小樽務必先訂！',
+        query: 'おたる政寿司 本店 小樽'
+      },
+
+      // === 原有夾娃娃・景點・補貨・市場口袋名單 ===
+      {
+        id: 'pk-tokyu-namco', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 免預訂・隨時可逛',
         name: '東急百貨店 9F namco ＆ Bic Camera 玩具區',
         hours: '10:00–20:00（不綁時間・隨時可去）',
         access: '離 ANA 皇冠走暖氣地下道只要 3 分鐘',
@@ -1476,7 +1991,8 @@
         query: '東急百貨店 さっぽろ店 namco'
       },
       {
-        id: 'pk-aeon-otaru', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺',
+        id: 'pk-aeon-otaru', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺', region: 'otaru', regionLabel: '小樽＆西區 (D4–5)',
+        bookingType: 'walkin', bookingLabel: '🚶 免預訂・室內大車位',
         name: '永旺小樽店 ＋ namco Wing Bay Otaru',
         hours: '永旺 08:00–21:45 ｜ namco 10:00–20:00',
         access: '小樽交流道旁・商場室內免費/大型停車',
@@ -1484,7 +2000,8 @@
         query: 'Wing Bay Otaru namco'
       },
       {
-        id: 'pk-aeon-soen', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺',
+        id: 'pk-aeon-soen', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 免預訂・順路好停',
         name: 'イオン札幌桑園店（AEON 桑園）',
         hours: 'Molly Fantasy 09:00–22:00 ｜ 賣場至 23:00',
         access: '12/7 北海道神宮開過去 10 分、離還車點 10 分',
@@ -1492,7 +2009,8 @@
         query: 'イオン札幌桑園店'
       },
       {
-        id: 'pk-aeon-hassamu', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺',
+        id: 'pk-aeon-hassamu', cat: 'arcade', catLabel: '🌀 夾娃娃＆陀螺', region: 'otaru', regionLabel: '小樽＆西區 (D4–5)',
+        bookingType: 'walkin', bookingLabel: '🚶 免預訂・免費大車位',
         name: 'AEON MALL 札幌發寒',
         hours: 'Molly Fantasy 09:00–22:00',
         access: '手稻滑雪場與北海道神宮正中間・免費大車位',
@@ -1500,7 +2018,8 @@
         query: 'AEON MALL Sapporo-Hassamu'
       },
       {
-        id: 'pk-kosei', cat: 'shop', catLabel: '🛍️ 購物補貨',
+        id: 'pk-kosei', cat: 'shop', catLabel: '🛍️ 購物補貨', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 免預訂・可退稅',
         name: 'Sports Depo 光星店（滑雪裝備備案）',
         hours: '10:00–21:00',
         access: '距 World Net 札幌營業所開車僅 2 分鐘',
@@ -1508,7 +2027,8 @@
         query: 'Sports Depo 光星店 札幌'
       },
       {
-        id: 'pk-buddha', cat: 'sight', catLabel: '🏛️ 札幌景點',
+        id: 'pk-buddha', cat: 'sight', catLabel: '🏛️ 景點', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場購票 ¥1,000',
         name: '頭大佛殿（真駒內瀧野靈園）',
         hours: '冬季開放至 15:00（門票 ¥1,000）',
         access: '距月寒 Sports Depo 約 20 分車程・免費停車',
@@ -1516,15 +2036,17 @@
         query: '頭大仏殿 真駒内滝野霊園'
       },
       {
-        id: 'pk-beer', cat: 'sight', catLabel: '🏛️ 札幌景點',
+        id: 'pk-beer', cat: 'sight', catLabel: '🏛️ 景點', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'opt', bookingLabel: '📞 自由參觀免預約｜付費導覽建議官網預約',
         name: '札幌啤酒博物館',
-        hours: '開放至 18:00（最晚入館 17:30）',
+        hours: '開放至 18:00（最晚入館 17:30｜週一休館注意！）',
         access: '札幌東區・免費入場＆免費停車場',
-        highlight: '百年紅磚建築配雪景超好拍！可買限定伴手禮（駕駛有提供無酒精飲品），離還車點很近。',
+        highlight: '百年紅磚建築配雪景超好拍！⚠️ 注意週一休館（12/6 週日有開、12/7 週一休館），離還車點很近。',
         query: '札幌啤酒博物館'
       },
       {
-        id: 'pk-nijo', cat: 'market', catLabel: '🦀 市場美食',
+        id: 'pk-nijo', cat: 'market', catLabel: '🦀 市場外帶', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 現場排隊（免預訂）',
         name: '札幌二條市場',
         hours: '每日 07:00 起營業',
         access: '離 ANA 皇冠步行約 10 分鐘',
@@ -1532,12 +2054,133 @@
         query: '札幌二條市場'
       },
       {
-        id: 'pk-sandria', cat: 'market', catLabel: '🦀 市場美食',
+        id: 'pk-sandria', cat: 'market', catLabel: '🦀 市場外帶', region: 'sapporo', regionLabel: '札幌市區',
+        bookingType: 'walkin', bookingLabel: '🚶 24H 隨時外帶',
         name: 'Sandria 24H 三明治專賣店',
         hours: '全年 24 小時營業',
         access: '12/6 晚間順路外帶最剛好',
         highlight: '在地人氣 24 小時三明治，必買雙倍蛋沙拉、炸豬排與水果鮮奶油，買回飯店冰當 12/7 滑雪車上早餐！',
         query: 'Sandria 札幌'
+      }
+    ];
+
+    /* -----------------------------------------------------------
+       4.5 雙人必帶物品預設清單（可隨時新增＋兩人獨立打勾）
+       ----------------------------------------------------------- */
+    const DEFAULT_PACKING = [
+      { id: 'pk-doc-1', cat: 'doc', name: '護照正本（效期 6 個月以上）', note: '機場報到、飯店入住與免稅必備', p1: false, p2: false },
+      { id: 'pk-doc-2', cat: 'doc', name: '台灣駕照正本', note: '自駕必備！缺一不可', p1: false, p2: false },
+      { id: 'pk-doc-3', cat: 'doc', name: '監理站駕照日文譯本', note: '取車必檢查，與台灣駕照一起帶', p1: false, p2: false },
+      { id: 'pk-doc-4', cat: 'doc', name: '日圓現金（含百元硬幣＆紙鈔）', note: '帶廣賽馬門票/買馬票、部分拉麵小店僅收現金', p1: false, p2: false },
+      { id: 'pk-doc-5', cat: 'doc', name: '海外高回饋信用卡（至少 2 張）', note: '分散風險＋租車押金刷卡用', p1: false, p2: false },
+      { id: 'pk-doc-6', cat: 'doc', name: 'Visit Japan Web QR 截圖／保險單', note: '離線截圖存相簿最保險', p1: false, p2: false },
+
+      { id: 'pk-warm-1', cat: 'warm', name: '防風防水保暖外套', note: '北海道 12 月零下飄雪洋蔥式外層', p1: false, p2: false },
+      { id: 'pk-warm-2', cat: 'warm', name: '發熱衣／保暖中層衣褲（多套）', note: '室內暖氣很強，洋蔥式穿脫最舒服', p1: false, p2: false },
+      { id: 'pk-warm-3', cat: 'warm', name: '防滑防水雪靴（或簡易冰爪鞋套）', note: '精靈露台與札幌人行道結冰超滑', p1: false, p2: false },
+      { id: 'pk-warm-4', cat: 'warm', name: '厚長雪襪（過小腿肚）／一般保暖襪', note: '滑雪防磨腳踝，也可 12/6 月寒補買', p1: false, p2: false },
+      { id: 'pk-warm-5', cat: 'warm', name: '毛帽、圍巾／脖圍、防風手套', note: '耳朵跟手指在風雪中超容易凍僵', p1: false, p2: false },
+      { id: 'pk-warm-6', cat: 'warm', name: '暖暖包（貼式＋手握式）', note: '貼腰/腳底，也可貼手機背面防低溫關機', p1: false, p2: false },
+      { id: 'pk-warm-7', cat: 'warm', name: '太陽眼鏡（墨鏡）', note: '晴天雪地自駕反光刺眼必備', p1: false, p2: false },
+
+      { id: 'pk-tech-1', cat: 'tech', name: '日本 6 天 eSIM（出發前先安裝）', note: '落地立刻切開使用', p1: false, p2: false },
+      { id: 'pk-tech-2', cat: 'tech', name: '行動電源（務必放隨身行李！）', note: '北海道低溫手機掉電極快', p1: false, p2: false },
+      { id: 'pk-tech-3', cat: 'tech', name: '充電頭、充電線＋車充（USB/Type-C）', note: '4 天自駕導航不斷電必備', p1: false, p2: false },
+      { id: 'pk-tech-4', cat: 'tech', name: '手機掛繩／防水袋（滑雪防丟）', note: '坐纜車拍照防手滑掉雪裡', p1: false, p2: false },
+
+      { id: 'pk-misc-1', cat: 'misc', name: '手捲真空壓縮袋 2–3 個', note: '裝防摔屁墊與厚外套，防行李箱爆炸！', p1: false, p2: false },
+      { id: 'pk-misc-2', cat: 'misc', name: '高保濕乳液、護唇膏、護手霜', note: '北海道冬天與飯店暖氣非常乾燥', p1: false, p2: false },
+      { id: 'pk-misc-3', cat: 'misc', name: '個人常備藥（感冒／止痛／腸胃／OK繃）', note: '含痠痛貼布（滑雪隔天超好用）', p1: false, p2: false },
+      { id: 'pk-misc-4', cat: 'misc', name: '可折疊輕便手提袋／購物袋', note: '回程裝軟質衣物＆超商採買', p1: false, p2: false }
+    ];
+
+    /* -----------------------------------------------------------
+       4.6 實戰日文求救大字卡資料
+       ----------------------------------------------------------- */
+    const JP_PHRASES = [
+      {
+        id: 'jp-car-1', cat: 'car', tag: '🚗 車禍報警',
+        zh: '發生交通事故了，請幫我叫警察（110）。',
+        jp: '交通事故に遭いました。警察（110番）を呼んでください。',
+        kana: 'こうつうじこ に あいました。けいさつ（ひゃくとおばん）を よんでください。',
+        romaji: 'Koutsuu jiko ni aimashita. Keisatsu (110-ban) wo yonde kudasai.'
+      },
+      {
+        id: 'jp-car-2', cat: 'car', tag: '🚗 雪地陷車',
+        zh: '車子在雪裡打滑卡住動不了，請幫幫我！',
+        jp: '車が雪にはまって動けません。助けてください。',
+        kana: 'くるま が ゆき に はまって うごけません。たすけてください。',
+        romaji: 'Kuruma ga yuki ni hamatte ugokemasen. Tasukete kudasai.'
+      },
+      {
+        id: 'jp-car-3', cat: 'car', tag: '🚗 聯絡租車公司',
+        zh: '我想要聯絡租車公司（World Net：011-788-7732），可以幫我嗎？',
+        jp: 'レンタカー会社（ワールドネット：011-788-7732）に連絡したいです。手伝っていただけますか？',
+        kana: 'れんたかーがいしゃ に れんらくしたいです。てつだって いただけますか？',
+        romaji: 'Rentakaa gaisha ni renraku shitai desu. Tetsudatte itadakemasu ka?'
+      },
+      {
+        id: 'jp-med-1', cat: 'med', tag: '🚑 叫救護車',
+        zh: '有人受傷了，請立刻幫我叫救護車（119）！',
+        jp: 'けが人がいます。救急車（119番）を呼んでください！',
+        kana: 'けがにん が います。きゅうきゅうしゃ（ひゃくじゅうきゅうばん）を よんでください！',
+        romaji: 'Keganin ga imasu. Kyuukyuusha (119-ban) wo yonde kudasai!'
+      },
+      {
+        id: 'jp-med-2', cat: 'med', tag: '⛷️ 滑雪摔傷',
+        zh: '滑雪摔倒了，這裡非常痛（手指出疼痛部位），請幫忙叫雪場巡邏隊。',
+        jp: 'スキーで転びました。ここがとても痛いです。パトロールを呼んでください。',
+        kana: 'すきー で ころびました。ここ が とても いたいです。ぱとろーる を よんでください。',
+        romaji: 'Sukii de korobimashita. Koko ga totemo itai desu. Patorooru wo yonde kudasai.'
+      },
+      {
+        id: 'jp-med-3', cat: 'med', tag: '🏥 發燒就醫',
+        zh: '我發燒／身體很不舒服，請問附近有可以接待外國人的醫院嗎？',
+        jp: '熱があり、体調が悪いです。近くに外国人対応の病院はありますか？',
+        kana: 'ねつ が あり、たいちょう が わるいです。ちかく に がいこくじん たいおう の びょういん は ありますか？',
+        romaji: 'Netsu ga ari, taichou ga warui desu. Chikaku ni byouin wa arimasu ka?'
+      },
+      {
+        id: 'jp-med-4', cat: 'med', tag: '🏥 申請保險收據',
+        zh: '為了申請海外保險理賠，請給我「診斷證明書」和「收據」。',
+        jp: '海外保険の請求のため、診断書と領収書をいただけますか？',
+        kana: 'かいがいほけん の せいきゅう の ため、しんだんしょ と りょうしゅうしょ を いただけますか？',
+        romaji: 'Kaigai hoken no seikyuu no tame, shindansho to ryoushuusho wo itadakemasu ka?'
+      },
+      {
+        id: 'jp-lost-1', cat: 'lost', tag: '🛂 護照遺失',
+        zh: '我的護照不見了，請問可以開立「遺失證明（紛失届出証明書）」嗎？',
+        jp: 'パスポートをなくしました。紛失届出証明書を発行していただけますか？',
+        kana: 'ぱすぽーと を なくしました。ふんしつ とどけで しょうめいしょ を はっこう していただけますか？',
+        romaji: 'Pasupooto wo nakushimashita. Funshitsu todokede shoumeisho wo onegaishimasu.'
+      },
+      {
+        id: 'jp-lost-2', cat: 'lost', tag: '📱 遺失物協尋',
+        zh: '我把手機／錢包遺失在這裡了，請問有人撿到交過來嗎？',
+        jp: 'スマホ／財布を忘れてしまいました。届いていませんか？',
+        kana: 'すまほ ／ さいふ を わすれて しまいました。とどいて いませんか？',
+        romaji: 'Sumaho / Saifu wo wasurete shimaimashita. Todoite imasen ka?'
+      },
+      {
+        id: 'jp-gen-1', cat: 'gen', tag: '🗣️ 表明身分＋翻譯',
+        zh: '我是台灣來的旅客，不太會說日文，請用翻譯軟體或寫下來溝通。',
+        jp: '台湾からの旅行者です。日本語が話せません。翻訳アプリを使って話せますか？',
+        kana: 'たいわん から の りょこうしゃ です。にほんご が はなせません。ほんやく あぷり を つかって はなせますか？',
+        romaji: 'Taiwan kara no ryokousha desu. Nihongo ga hanasemasen. Honyaku apuri wo tsukatte hanasemasu ka?'
+      },
+      {
+        id: 'jp-gen-2', cat: 'gen', tag: '🗣️ 撥打中文熱線',
+        zh: '不好意思，可以幫我撥打觀光局 24H 中文熱線（050-3816-2787）嗎？',
+        jp: 'すみません、JNTOの24時間中国語ホットライン（050-3816-2787）に電話してもらえますか？',
+        kana: 'すみません、ちゅうごくご ほっとらいん に でんわ してもらえますか？',
+        romaji: 'Sumimasen, Chuugokugo hottorain ni denwa shite moraemasu ka?'
+      },
+      {
+        id: 'jp-gen-3', cat: 'gen', tag: '🍽️ 過敏／不吃',
+        zh: '我有食物過敏，這道料理有含甲殼類（蝦蟹）或牛肉嗎？',
+        jp: '食物アレルギーがあります。これにエビ・カニや牛肉は入っていますか？',
+        kana: 'しょくもつ あれるぎー が あります。これ に えび・かに や ぎゅうにく は はいっていますか？',
+        romaji: 'Shokumotsu arerugii ga arimasu. Kore ni ebi/kani ya gyuuniku wa haitte imasu ka?'
       }
     ];
 
@@ -1595,7 +2238,12 @@
       keibaBetFilter: 'all',
       selectedMapNode: 'furano',
       pocketFilter: 'all',
+      pocketRegion: 'all',
       selectedPockets: ['pk-tokyu-namco', 'pk-aeon-soen', 'pk-sandria'],
+      packFilter: 'all',
+      packNames: { p1: '小羊排', p2: '蝦寶獸' },
+      packing: DEFAULT_PACKING.map(item => ({ ...item })),
+      jpFilter: 'all',
       pax: 2,
       rate: 0.215,
       budget: { ...DEFAULT_BUDGET },
@@ -1603,9 +2251,11 @@
     };
 
     let resetBookingConfirm = false;
+    let resetPackConfirm = false;
     let mobileHeroExpanded = false;
     let deferredInstallPrompt = null;
     let currentModalHotel = null;
+    let currentModalJp = null;
 
     function getPersistPayload() {
       return {
@@ -1616,6 +2266,8 @@
         meals: appState.meals,
         gears: appState.gears.map(g => ({ id: g.id, price: g.price, status: g.status })),
         selectedPockets: appState.selectedPockets,
+        packNames: appState.packNames,
+        packing: appState.packing,
         pax: appState.pax,
         rate: appState.rate,
         budget: appState.budget,
@@ -1625,7 +2277,7 @@
 
     function applyStatePayload(p) {
       if (!p || typeof p !== 'object') return;
-      if (['itinerary', 'gear', 'keiba', 'map', 'budget'].includes(p.activeTab)) appState.activeTab = p.activeTab;
+      if (['itinerary', 'packing', 'gear', 'keiba', 'map', 'budget', 'emergency'].includes(p.activeTab)) appState.activeTab = p.activeTab;
       if (['TWD', 'JPY'].includes(p.currency)) appState.currency = p.currency;
       if (['B', 'A'].includes(p.day2Plan)) appState.day2Plan = p.day2Plan;
       if (['sapporo', 'otaru'].includes(p.day4Mode)) appState.day4Mode = p.day4Mode;
@@ -1638,6 +2290,25 @@
         }));
       }
       if (Array.isArray(p.selectedPockets)) appState.selectedPockets = p.selectedPockets;
+      if (p.packNames && typeof p.packNames === 'object') {
+        const raw1 = String(p.packNames.p1 || '小羊排').slice(0, 10);
+        const raw2 = String(p.packNames.p2 || '蝦寶獸').slice(0, 10);
+        appState.packNames = {
+          p1: raw1 === '我' ? '小羊排' : raw1,
+          p2: raw2 === '蝦寶獸' ? '蝦寶獸' : raw2
+        };
+      }
+      if (Array.isArray(p.packing) && p.packing.length > 0) {
+        appState.packing = p.packing.map(it => ({
+          id: String(it.id || ('pk-u-' + Date.now())),
+          cat: ['doc', 'warm', 'tech', 'misc'].includes(it.cat) ? it.cat : 'misc',
+          name: String(it.name || ''),
+          note: String(it.note || ''),
+          p1: Boolean(it.p1),
+          p2: Boolean(it.p2),
+          custom: Boolean(it.custom)
+        })).filter(it => it.name);
+      }
       if (p.pax) appState.pax = Number(p.pax);
       if (p.rate) appState.rate = Number(p.rate);
       if (p.budget && typeof p.budget === 'object') appState.budget = { ...DEFAULT_BUDGET, ...p.budget };
@@ -1741,7 +2412,7 @@
        7. 分頁切換與頂部幣別控制（同步桌機＋手機底部導覽列）
        ----------------------------------------------------------- */
     function switchTab(tabKey, scrollToMain = false) {
-      const valid = ['itinerary', 'gear', 'keiba', 'map', 'budget'];
+      const valid = ['itinerary', 'packing', 'gear', 'keiba', 'map', 'budget', 'emergency'];
       if (!valid.includes(tabKey)) return;
       appState.activeTab = tabKey;
       saveState();
@@ -1752,14 +2423,26 @@
         const mobBtn = document.getElementById(`mob-tab-${k}`);
         if (panel) panel.classList.toggle('hidden', k !== tabKey);
         if (btn) {
-          btn.className = k === tabKey
-            ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sapporo-900 text-amberwarm-300 shadow-sm'
-            : 'shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-slate-100';
+          if (k === 'emergency') {
+            btn.className = k === tabKey
+              ? 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-rose-600 text-white shadow-sm'
+              : 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-rose-700 bg-rose-50 hover:bg-rose-100';
+          } else {
+            btn.className = k === tabKey
+              ? 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sapporo-900 text-amberwarm-300 shadow-sm'
+              : 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-slate-100';
+          }
         }
         if (mobBtn) {
-          mobBtn.className = k === tabKey
-            ? 'flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-amberwarm-400/20 text-amberwarm-300 ring-1 ring-amberwarm-400/50'
-            : 'flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-300 hover:text-white';
+          if (k === 'emergency') {
+            mobBtn.className = k === tabKey
+              ? 'flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-rose-500/30 text-rose-200 ring-1 ring-rose-400/70'
+              : 'flex flex-col items-center justify-center py-1.5 rounded-xl transition text-rose-300 hover:text-white';
+          } else {
+            mobBtn.className = k === tabKey
+              ? 'flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-amberwarm-400/20 text-amberwarm-300 ring-1 ring-amberwarm-400/50'
+              : 'flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-300 hover:text-white';
+          }
         }
       });
 
@@ -2085,7 +2768,7 @@
             },
             {
               time: '11:15 – 12:45', badge: '🎿 裝備掃貨', badgeCls: 'bg-purple-50 text-purple-700 border-purple-200',
-              title: 'Sports Depo 札幌月寒旗艦店（買女友 HOKA ＋ 一次補齊滑雪裝備）',
+              title: 'Sports Depo 札幌月寒旗艦店（買蝦寶獸 HOKA ＋ 一次補齊滑雪裝備）',
               desc: '免費大停車場！1F 挑 HOKA、2F 買齊明天滑雪的雪鏡、防水手套、防摔屁墊、護膝與雪襪，記得享退稅 10% ＋ Alpen 5% 券！',
               query: 'Sports Depo 札幌月寒',
               gearAction: true
@@ -2626,7 +3309,7 @@
         tsukisamu: {
           day: 4, badge: 'Day 4（12/6 日）', title: '🎿 Sports Depo 札幌月寒旗艦店',
           drive: '觀月苑沿道東高速西行約 2.5 小時（08:45 → 11:15）',
-          desc: '1F 買女友 HOKA 鞋 ＋ 2F 一次掃齊雪鏡、手套、防摔屁墊、護膝與雪襪，享 10% 退稅 ＋ Alpen 5% 券！'
+          desc: '1F 買蝦寶獸 HOKA 鞋 ＋ 2F 一次掃齊雪鏡、手套、防摔屁墊、護膝與雪襪，享 10% 退稅 ＋ Alpen 5% 券！'
         },
         sapporo: {
           day: 4, badge: 'Day 1・Day 4・Day 5', title: isOtaru ? '🏨 札幌市區・ANA 皇冠・東急 9F namco' : '✨ 札幌深度自駕・白色戀人 50 週年點燈・ANA 皇冠',
@@ -2682,31 +3365,90 @@
     }
 
     function renderPocketList() {
-      ['all', 'arcade', 'sight', 'shop', 'market'].forEach(f => {
-        const b = document.getElementById(`pf-${f}`);
+      ['all', 'sapporo', 'furano', 'obihiro', 'otaru'].forEach(r => {
+        const b = document.getElementById(`pr-${r}`);
         if (!b) return;
-        b.className = appState.pocketFilter === f
-          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-sapporo-900 text-white shadow-sm'
-          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        b.className = appState.pocketRegion === r
+          ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold transition bg-ice-600 text-white shadow-sm'
+          : 'px-2.5 py-1 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
       });
 
-      const items = appState.pocketFilter === 'all'
-        ? POCKET_SPOTS
-        : POCKET_SPOTS.filter(p => p.cat === appState.pocketFilter);
+      ['all', 'ramen', 'soupcurry', 'localfood', 'arcade', 'sight', 'shop', 'market', 'reserve', 'saved'].forEach(f => {
+        const b = document.getElementById(`pf-${f}`);
+        if (!b) return;
+        if (f === 'reserve') {
+          b.className = appState.pocketFilter === f
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-rose-600 text-white shadow-sm'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200';
+        } else if (f === 'saved') {
+          b.textContent = `⭐ 已加入清單 (${appState.selectedPockets.length})`;
+          b.className = appState.pocketFilter === f
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-emerald-600 text-white shadow-sm'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200';
+        } else {
+          b.className = appState.pocketFilter === f
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sapporo-900 text-white shadow-sm'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      let items = POCKET_SPOTS.slice();
+      if (appState.pocketRegion !== 'all') {
+        items = items.filter(p => p.region === appState.pocketRegion);
+      }
+      if (appState.pocketFilter === 'reserve') {
+        items = items.filter(p => p.bookingType === 'must' || p.bookingType === 'opt');
+      } else if (appState.pocketFilter === 'saved') {
+        items = items.filter(p => appState.selectedPockets.includes(p.id));
+      } else if (appState.pocketFilter !== 'all') {
+        items = items.filter(p => p.cat === appState.pocketFilter);
+      }
+
+      const countBar = document.getElementById('pocket-count-bar');
+      if (countBar) {
+        countBar.textContent = `顯示 ${items.length} / ${POCKET_SPOTS.length} 個地點（已加入自訂清單：${appState.selectedPockets.length} 個）`;
+      }
+
+      if (!items.length) {
+        document.getElementById('pocket-grid').innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-xs text-slate-500">
+            此區域＋分類目前沒有對應地點，請切換「全部區域」或「全部」查看喔！
+          </div>
+        `;
+        return;
+      }
+
+      const bookingBadgeCls = {
+        must: 'bg-rose-100 text-rose-800 border-rose-300',
+        opt: 'bg-amberwarm-100 text-amberwarm-600 border-amberwarm-300',
+        ticket: 'bg-purple-100 text-purple-800 border-purple-200',
+        walkin: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+      };
 
       document.getElementById('pocket-grid').innerHTML = items.map(p => {
         const saved = appState.selectedPockets.includes(p.id);
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.query)}`;
+        const safeQ = escJsStr(p.query);
+        const bkCls = bookingBadgeCls[p.bookingType] || bookingBadgeCls.walkin;
         return `
           <div class="rounded-2xl p-4 border-2 transition flex flex-col justify-between gap-3 ${
-            saved ? 'bg-snow-50 border-ice-500 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300'
+            saved ? 'bg-snow-50 border-ice-500 shadow-sm' : p.bookingType === 'must' ? 'bg-rose-50/25 border-rose-200 hover:border-rose-300' : 'bg-white border-slate-200 hover:border-slate-300'
           }">
             <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-sapporo-900">${p.catLabel}</span>
-                <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-ice-600 hover:underline no-print">導航 ↗</a>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-sapporo-900">${p.catLabel}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-ice-100/80 text-ice-600">${p.regionLabel}</span>
+                </div>
+                <div class="flex items-center gap-1.5 no-print">
+                  <button type="button" onclick="copyText('${safeQ}', '已複製：${safeQ}')" class="text-[11px] font-bold text-slate-500 hover:text-sapporo-900">📋</button>
+                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-ice-600 hover:underline">導航 ↗</a>
+                </div>
               </div>
               <h3 class="text-sm sm:text-base font-extrabold text-sapporo-900 leading-snug">${p.name}</h3>
+              <div class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${bkCls}">
+                ${p.bookingLabel}
+              </div>
               <div class="space-y-1 text-xs text-slate-600">
                 <div>🕒 <strong class="text-slate-800">${p.hours}</strong></div>
                 <div>🚗 ${p.access}</div>
@@ -2722,6 +3464,11 @@
           </div>
         `;
       }).join('');
+    }
+
+    function setPocketRegion(region) {
+      appState.pocketRegion = region;
+      renderPocketList();
     }
 
     function setPocketFilter(cat) {
@@ -2740,6 +3487,251 @@
       }
       saveState();
       renderPocketList();
+    }
+
+    /* -----------------------------------------------------------
+       11.5 分頁 2：🎒 雙人必帶物品清單邏輯
+       ----------------------------------------------------------- */
+    function renderPacking() {
+      const n1 = appState.packNames.p1 || '小羊排';
+      const n2 = appState.packNames.p2 || '蝦寶獸';
+      const in1 = document.getElementById('pack-name-p1');
+      const in2 = document.getElementById('pack-name-p2');
+      if (in1 && document.activeElement !== in1) in1.value = n1;
+      if (in2 && document.activeElement !== in2) in2.value = n2;
+
+      const total = appState.packing.length;
+      const done1 = appState.packing.filter(i => i.p1).length;
+      const done2 = appState.packing.filter(i => i.p2).length;
+      const pct1 = total ? Math.round((done1 / total) * 100) : 0;
+      const pct2 = total ? Math.round((done2 / total) * 100) : 0;
+
+      document.getElementById('pack-stat-p1').textContent = `${done1} / ${total} (${pct1}%)`;
+      document.getElementById('pack-bar-p1').style.width = `${pct1}%`;
+      document.getElementById('pack-stat-p2').textContent = `${done2} / ${total} (${pct2}%)`;
+      document.getElementById('pack-bar-p2').style.width = `${pct2}%`;
+
+      ['all', 'unchecked', 'doc', 'warm', 'tech', 'misc'].forEach(f => {
+        const b = document.getElementById(`pkf-${f}`);
+        if (!b) return;
+        b.className = appState.packFilter === f
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-sapporo-900 text-amberwarm-300 shadow-sm'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+
+      const catLabels = {
+        doc: { label: '🛂 證件＆金錢', cls: 'bg-amberwarm-100 text-amberwarm-600' },
+        warm: { label: '🧤 保暖＆滑雪', cls: 'bg-sky-100 text-sky-800' },
+        tech: { label: '🔌 3C＆電器', cls: 'bg-indigo-100 text-indigo-800' },
+        misc: { label: '💊 藥品＆雜物', cls: 'bg-emerald-100 text-emerald-800' }
+      };
+
+      let items = appState.packing.slice();
+      if (appState.packFilter === 'unchecked') {
+        items = items.filter(i => !i.p1 || !i.p2);
+      } else if (appState.packFilter !== 'all') {
+        items = items.filter(i => i.cat === appState.packFilter);
+      }
+
+      const container = document.getElementById('packing-list-container');
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center text-sm font-extrabold text-emerald-700">
+            🎉 太棒了！這個分類兩個人都已經全部準備齊全囉！
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(item => {
+        const bothDone = item.p1 && item.p2;
+        const cm = catLabels[item.cat] || catLabels.misc;
+        return `
+          <div class="rounded-2xl p-3.5 border-2 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            bothDone ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200 hover:border-ice-300'
+          }">
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${cm.cls}">${cm.label}</span>
+                ${bothDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">雙方皆齊</span>' : ''}
+                ${item.custom ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">自訂</span>' : ''}
+              </div>
+              <div class="text-sm font-extrabold ${bothDone ? 'line-through text-slate-400' : 'text-sapporo-900'}">${escHtml(item.name)}</div>
+              ${item.note ? `<div class="text-xs text-slate-500">${escHtml(item.note)}</div>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="togglePack('${item.id}', 'p1')"
+                      class="flex-1 sm:flex-none px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                        item.p1
+                          ? 'bg-sky-600 border-sky-600 text-white shadow-sm'
+                          : 'bg-sky-50/60 border-sky-200 text-sky-900 hover:border-sky-400'
+                      }">
+                <span>${item.p1 ? '☑' : '☐'}</span>
+                <span>👨 ${escHtml(n1)}</span>
+              </button>
+              <button type="button" onclick="togglePack('${item.id}', 'p2')"
+                      class="flex-1 sm:flex-none px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                        item.p2
+                          ? 'bg-rose-600 border-rose-600 text-white shadow-sm'
+                          : 'bg-rose-50/60 border-rose-200 text-rose-900 hover:border-rose-400'
+                      }">
+                <span>${item.p2 ? '☑' : '☐'}</span>
+                <span>👩 ${escHtml(n2)}</span>
+              </button>
+              <button type="button" onclick="removePackingItem('${item.id}')" title="刪除此項"
+                      class="px-2 py-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-xs font-extrabold transition no-print">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePack(id, who) {
+      const target = appState.packing.find(i => i.id === id);
+      if (!target) return;
+      target[who] = !target[who];
+      saveState();
+      renderPacking();
+    }
+
+    function setPackFilter(f) {
+      appState.packFilter = f;
+      renderPacking();
+    }
+
+    function setPackPersonName(who, val) {
+      appState.packNames[who] = val.trim() || (who === 'p1' ? '小羊排' : '蝦寶獸');
+      saveState();
+      renderPacking();
+    }
+
+    function addPackingItem(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-pack-cat').value;
+      const nameEl = document.getElementById('new-pack-name');
+      const noteEl = document.getElementById('new-pack-note');
+      const name = nameEl.value.trim();
+      if (!name) {
+        showToast('請輸入必帶物品名稱');
+        return;
+      }
+      appState.packing.unshift({
+        id: 'pk-u-' + Date.now(),
+        cat,
+        name,
+        note: noteEl.value.trim(),
+        p1: false,
+        p2: false,
+        custom: true
+      });
+      nameEl.value = '';
+      noteEl.value = '';
+      saveState();
+      renderPacking();
+      showToast(`已新增必帶物品：${name}`);
+    }
+
+    function removePackingItem(id) {
+      appState.packing = appState.packing.filter(i => i.id !== id);
+      saveState();
+      renderPacking();
+      showToast('已移除該物品');
+    }
+
+    function handleResetPacking() {
+      const btn = document.getElementById('btn-reset-pack');
+      if (!resetPackConfirm) {
+        resetPackConfirm = true;
+        btn.textContent = '再點一次確認重置';
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300 transition';
+        setTimeout(() => {
+          if (resetPackConfirm) {
+            resetPackConfirm = false;
+            btn.textContent = '重置預設清單';
+            btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition';
+          }
+        }, 3500);
+        return;
+      }
+      resetPackConfirm = false;
+      btn.textContent = '重置預設清單';
+      btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition';
+      appState.packing = DEFAULT_PACKING.map(i => ({ ...i }));
+      saveState();
+      renderPacking();
+      showToast('已還原預設必帶物品清單');
+    }
+
+    /* -----------------------------------------------------------
+       11.6 分頁 7：🆘 實戰日文求救大字卡邏輯
+       ----------------------------------------------------------- */
+    function renderEmergencyJpCards() {
+      ['all', 'car', 'med', 'lost', 'gen'].forEach(f => {
+        const b = document.getElementById(`jpf-${f}`);
+        if (!b) return;
+        b.className = appState.jpFilter === f
+          ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-rose-600 text-white shadow-sm'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+
+      const list = appState.jpFilter === 'all'
+        ? JP_PHRASES
+        : JP_PHRASES.filter(p => p.cat === appState.jpFilter);
+
+      document.getElementById('jp-cards-grid').innerHTML = list.map(p => `
+        <div class="rounded-2xl bg-snow-50 border-2 border-slate-200 hover:border-rose-400 p-4 transition flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">${p.tag}</span>
+              <button type="button" onclick="copyText('${escJsStr(p.jp)}', '已複製日文求助句')"
+                      class="text-xs font-bold text-slate-500 hover:text-sapporo-900 no-print">📋 複製</button>
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-sapporo-900">${p.zh}</div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3 space-y-1">
+              <div class="text-sm sm:text-base font-extrabold text-sapporo-950 leading-relaxed">${p.jp}</div>
+              <div class="text-[11px] text-ice-600 font-semibold">${p.kana}</div>
+              <div class="text-[11px] font-mono text-slate-500">${p.romaji}</div>
+            </div>
+          </div>
+          <button type="button" onclick="openJpModal('${p.id}')"
+                  class="w-full py-2.5 rounded-xl bg-sapporo-900 hover:bg-rose-600 text-white text-xs font-extrabold transition no-print">
+            📺 全螢幕大字出示給日本人看
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function setJpFilter(f) {
+      appState.jpFilter = f;
+      renderEmergencyJpCards();
+    }
+
+    function openJpModal(id) {
+      const p = JP_PHRASES.find(x => x.id === id);
+      if (!p) return;
+      currentModalJp = p;
+      document.getElementById('jp-modal-tag').textContent = p.tag;
+      document.getElementById('jp-modal-jp').textContent = p.jp;
+      document.getElementById('jp-modal-kana').textContent = p.kana;
+      document.getElementById('jp-modal-zh').textContent = '中文意思：' + p.zh;
+      document.getElementById('jp-modal-romaji').textContent = '發音參考：' + p.romaji;
+      const m = document.getElementById('jp-card-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeJpModal() {
+      const m = document.getElementById('jp-card-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyJpModal() {
+      if (!currentModalJp) return;
+      copyText(currentModalJp.jp, '已複製日文求助句！');
     }
 
     /* -----------------------------------------------------------
@@ -2966,7 +3958,7 @@
       try {
         const json = JSON.stringify(getPersistPayload());
         const b64 = btoa(unescape(encodeURIComponent(json)));
-        copyText('HKD26:' + b64, '已複製同步備份碼！貼給女友即可同步所有選擇與備註');
+        copyText('HKD26:' + b64, '已複製同步備份碼！貼給蝦寶獸即可同步所有選擇與備註');
       } catch (err) {
         showToast('產生同步碼失敗，請稍後再試');
       }
@@ -2997,7 +3989,7 @@
     }
 
     /* -----------------------------------------------------------
-       13. 一鍵複製貼 LINE 給女友
+       13. 一鍵複製貼 LINE 給蝦寶獸
        ----------------------------------------------------------- */
     function exportLineSummary() {
       const mD1Din = getMeal('d1Dinner');
@@ -3041,7 +4033,6 @@
         `・D6 12/8(二)：早餐「${mD6Brk.name}」→ 10:30 JR 直達機場 → 托運前先辦新制機場海關退稅 → 14:00 返台`,
         '',
         '🎿【12/6 Sports Depo 月寒待買滑雪裝備（單人估 ¥' + singleGearJpy.toLocaleString() + '）】',
-        '・外套結論：穿迪卡儂 Travel 500 觀光 ＋ 手稻現場租雪衣雪褲全套（免買新雪衣！）',
         ...(jpGears.length
           ? jpGears.map(g => `・[日本買] ${g.name}（估 ¥${g.price.toLocaleString()}｜${g.brands.split('｜')[0].trim()}）`)
           : ['・（目前皆已備齊，無須在日本加購）']),
@@ -3055,7 +4046,7 @@
         ...(pickedPockets.length ? pickedPockets.map(p => `・${p.name}`) : ['・（尚未勾選）'])
       ];
 
-      copyText(lines.join('\n'), '已複製完整行程、餐飲、賽馬與滑雪裝備清單！快貼 LINE 給女友吧');
+      copyText(lines.join('\n'), '已複製完整行程、餐飲、賽馬與滑雪裝備清單！快貼 LINE 給蝦寶獸吧');
     }
 
     /* -----------------------------------------------------------
@@ -3251,6 +4242,7 @@
       renderCurrencyButtons();
       switchTab(appState.activeTab);
       renderTimeline();
+      renderPacking();
       renderGearGuide();
       renderKeibaSection();
       updateSvgLabels();
@@ -3259,6 +4251,7 @@
       renderBookings();
       syncBudgetInputs();
       renderBudget();
+      renderEmergencyJpCards();
     }
 
     /* -----------------------------------------------------------
