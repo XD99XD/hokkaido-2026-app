@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>北海道冬日終極實戰攻略｜2026.12.03 – 12.08 六天五夜</title>
+  <title>小羊排＆蝦寶獸｜北海道冬日手帳 2026.12.03 – 12.08</title>
 
   <!-- PWA & 手機主畫面原生化設定 -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#08142b" />
+  <meta name="theme-color" content="#fffdf9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="北海道攻略" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="北海道手帳" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <!-- Google Fonts: Zen Maru Gothic (圓潤手帳字體) & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN (由 sw.js 自動快取供離線使用) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -30,36 +30,44 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ['"Noto Sans TC"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
               mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
             },
             colors: {
               sapporo: {
-                950: '#08142b',
-                900: '#0f2347',
-                800: '#173463',
-                700: '#214885'
+                950: '#3a2a1d',
+                900: '#4a3728',
+                800: '#634a37',
+                700: '#7f624b'
               },
               snow: {
-                50: '#f8fbff',
-                100: '#f0f6fc',
-                200: '#e2edf8'
+                50: '#fffdf9',
+                100: '#fcf7ef',
+                200: '#f4eae0'
               },
               ice: {
-                100: '#e0f2fe',
-                200: '#bae6fd',
-                300: '#7dd3fc',
-                400: '#38bdf8',
-                500: '#0ea5e9',
-                600: '#0284c7'
+                100: '#ebf4fb',
+                200: '#d2e6f5',
+                300: '#a3cde8',
+                400: '#74afd6',
+                500: '#5b8fb9',
+                600: '#45769e'
               },
               amberwarm: {
-                50: '#fffbeb',
-                100: '#fef3c7',
-                300: '#fcd34d',
-                400: '#fbbf24',
-                500: '#f59e0b',
-                600: '#d97706'
+                50: '#fff8ef',
+                100: '#ffefd9',
+                300: '#f2c68f',
+                400: '#e8a864',
+                500: '#d96c75',
+                600: '#c45660'
+              },
+              berry: {
+                50: '#fdf2f3',
+                100: '#fceced',
+                300: '#f2a8af',
+                400: '#e37e87',
+                500: '#d96c75',
+                600: '#c45660'
               }
             }
           }
@@ -69,24 +77,26 @@
   </script>
 
   <style>
-    /* 北海道雪白底色與微淡冰晶光暈 */
+    /* 奶油手帳情侶風：暖米紙底＋細緻點陣手帳格 */
     html, body {
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
 
     body {
-      background:
-        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.10), transparent 36%),
-        radial-gradient(circle at 90% 4%, rgba(245, 158, 11, 0.08), transparent 32%),
-        linear-gradient(180deg, #f8fbff 0%, #f1f6fc 55%, #edf3fa 100%);
-      color: #0f172a;
+      background-color: #fcf7ef;
+      background-image:
+        radial-gradient(rgba(217, 108, 117, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 12% 0%, rgba(242, 198, 143, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 6%, rgba(163, 205, 232, 0.14), transparent 34%);
+      background-size: 20px 20px, 100% 100%, 100% 100%;
+      color: #4a3728;
       overflow-x: hidden;
     }
 
     /* iOS 瀏海與底部安全區域支援 */
     .safe-top {
-      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-top: max(0.75rem, env(safe-area-inset-top));
     }
     .safe-bottom {
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
@@ -99,25 +109,26 @@
       }
     }
 
-    /* 雪白卡片與現代陰影 */
+    /* 奶油手帳圓潤卡片 */
     .snow-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 28px -16px rgba(15, 35, 71, 0.16);
+      background: #fffdf9;
+      border: 2px solid #efe3d3;
+      box-shadow: 0 6px 0 #efe3d3;
     }
 
     .sticky-glass {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(203, 213, 225, 0.85);
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 2px dashed #e6d5c1;
     }
 
     .bottom-nav-glass {
-      background: rgba(8, 20, 43, 0.95);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(125, 211, 252, 0.22);
+      background: rgba(255, 253, 249, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 2px dashed #e6d5c1;
+      box-shadow: 0 -8px 24px -14px rgba(74, 55, 40, 0.18);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -140,7 +151,7 @@
     }
     .map-node:hover {
       transform: scale(1.06);
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.72));
+      filter: drop-shadow(0 0 10px rgba(217, 108, 117, 0.72));
     }
 
     .fade-in-up {
@@ -151,25 +162,32 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .sheet-up {
+      animation: sheetUp 0.22s ease-out forwards;
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .highlight-pulse {
       animation: pulseRing 1.4s ease-out;
     }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); border-color: #0ea5e9; }
-      60% { box-shadow: 0 0 0 14px rgba(14, 165, 233, 0); border-color: #f59e0b; }
-      100% { box-shadow: 0 10px 28px -16px rgba(15, 35, 71, 0.16); }
+      0% { box-shadow: 0 0 0 0 rgba(217, 108, 117, 0.55); border-color: #d96c75; }
+      60% { box-shadow: 0 0 0 14px rgba(217, 108, 117, 0); border-color: #e8a864; }
+      100% { box-shadow: 0 6px 0 #efe3d3; }
     }
 
     @media print {
-      body { background: #ffffff !important; color: #0f172a !important; font-size: 10pt; padding-bottom: 0 !important; }
-      #snow-canvas, #main-tabbar, #mobile-bottom-nav, #toast-box, #ios-install-banner, #checkin-modal, #jp-card-modal, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #4a3728 !important; font-size: 10pt; padding-bottom: 0 !important; }
+      #snow-canvas, #main-tabbar, #mobile-bottom-nav, #more-drawer, #quick-hotels-modal, #quick-flight-modal, #toast-box, #ios-install-banner, #checkin-modal, #jp-card-modal, .no-print { display: none !important; }
       .tab-panel { display: block !important; margin-bottom: 24px; }
-      #hero-cards-wrap { display: grid !important; }
-      .snow-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .snow-card { box-shadow: none !important; border: 1px solid #d6c3ad !important; break-inside: avoid; }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-ice-100 selection:text-sapporo-900 pb-24 md:pb-0">
+<body class="font-sans antialiased selection:bg-berry-100 selection:text-sapporo-900 pb-24 md:pb-0">
 
   <!-- Toast 提示容器（手機版避開底部導覽列） -->
   <div id="toast-box" class="fixed bottom-24 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[60] flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
@@ -227,157 +245,169 @@
     </div>
   </div>
 
+  <!-- 快查航班＆租車 Modal（頂部膠囊一鍵開） -->
+  <div id="quick-flight-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-sapporo-950/70 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) closeQuickModal('quick-flight-modal')">
+    <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] text-sapporo-900 p-5 sm:p-6 shadow-2xl border-2 border-[#efe3d3] space-y-4 fade-in-up">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-ice-100 text-ice-600 text-xs font-extrabold">✈️ 航班 ＆ 🚙 自駕快查</span>
+        <button type="button" onclick="closeQuickModal('quick-flight-modal')" class="w-8 h-8 rounded-full bg-snow-200 hover:bg-[#e6d5c1] text-sapporo-900 font-extrabold text-sm">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="rounded-2xl bg-[#fcf7ef] border border-[#e6d5c1] p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sapporo-900">✈️ 往返航班（2 人・JR 37分進市區）</span>
+          </div>
+          <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-[#efe3d3] font-mono">
+            <span class="font-bold text-sapporo-900">12/3 酷航 TR892</span>
+            <span class="text-ice-600 font-extrabold">12:15 → 17:00</span>
+          </div>
+          <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-[#efe3d3] font-mono">
+            <span class="font-bold text-sapporo-900">12/8 泰亞航 FD243</span>
+            <span class="text-berry-600 font-extrabold">14:00 → 17:55</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#fff8ef] border border-[#f2d4ab] p-3.5 space-y-2">
+          <div class="font-extrabold text-sapporo-900">🚙 World Net Rent-A-Car 札幌營業所</div>
+          <div class="text-[11px] text-sapporo-700 leading-relaxed">
+            📍 札幌市東區北10條東3丁目2-45｜📞 011-788-7732<br/>
+            🚗 Yaris Cross 4WD＋雪胎＋全險＋ETC<br/>
+            🕒 <strong>取 12/4 09:00 ── 還 12/7 18:30（19:00 打烊）</strong>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="copyText('札幌市東区北10条東3丁目2-45', '已複製 World Net 札幌營業所地址')"
+                    class="py-2 rounded-full bg-white border border-[#e6d5c1] text-sapporo-900 font-extrabold text-xs">📋 複製地址</button>
+            <a href="https://maps.app.goo.gl/UxzqY9ekzLwKLU1H6" target="_blank" rel="noopener noreferrer"
+               class="py-2 rounded-full bg-berry-500 text-white font-extrabold text-xs text-center">📍 營業所導航 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快查 4 間 Agoda 飯店選單 Modal -->
+  <div id="quick-hotels-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-sapporo-950/70 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) closeQuickModal('quick-hotels-modal')">
+    <div class="w-full max-w-md rounded-3xl bg-[#fffdf9] text-sapporo-900 p-5 sm:p-6 shadow-2xl border-2 border-[#efe3d3] space-y-4 fade-in-up">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-berry-100 text-berry-600 text-xs font-extrabold">🏨 5 晚住宿（點選大字出示櫃檯）</span>
+        <button type="button" onclick="closeQuickModal('quick-hotels-modal')" class="w-8 h-8 rounded-full bg-snow-200 hover:bg-[#e6d5c1] text-sapporo-900 font-extrabold text-sm">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <button type="button" onclick="closeQuickModal('quick-hotels-modal'); openCheckinModal(0)" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#fcf7ef] hover:bg-berry-50 border border-[#e6d5c1] text-left transition">
+          <div>
+            <div class="font-extrabold text-sapporo-900">12/3 MYSTAYS 札幌車站</div>
+            <div class="text-[11px] text-sapporo-700">Superior Twin・北口步行 2 分</div>
+          </div>
+          <span class="font-mono font-extrabold text-berry-600 shrink-0 ml-2">1801249938 →</span>
+        </button>
+        <button type="button" onclick="closeQuickModal('quick-hotels-modal'); openCheckinModal(1)" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#fcf7ef] hover:bg-berry-50 border border-[#e6d5c1] text-left transition">
+          <div>
+            <div class="font-extrabold text-sapporo-900">12/4 La Vista 富良野</div>
+            <div class="text-[11px] text-sapporo-700">私人湯屋・免費停車・夜鳴拉麵</div>
+          </div>
+          <span class="font-mono font-extrabold text-berry-600 shrink-0 ml-2">1803885400 →</span>
+        </button>
+        <button type="button" onclick="closeQuickModal('quick-hotels-modal'); openCheckinModal(2)" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#fff8ef] hover:bg-berry-50 border border-[#f2d4ab] text-left transition">
+          <div>
+            <div class="font-extrabold text-sapporo-900">12/5 十勝川 觀月苑（一泊二食）</div>
+            <div class="text-[11px] text-sapporo-700">含早晚餐・植物性美人湯</div>
+          </div>
+          <span class="font-mono font-extrabold text-berry-600 shrink-0 ml-2">1801240847 →</span>
+        </button>
+        <button type="button" onclick="closeQuickModal('quick-hotels-modal'); openCheckinModal(3)" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#fcf7ef] hover:bg-berry-50 border border-[#e6d5c1] text-left transition">
+          <div>
+            <div class="font-extrabold text-sapporo-900">12/6–8 ANA 皇冠假日（2 晚）</div>
+            <div class="text-[11px] text-sapporo-700">停車 ¥2,000/晚・近暖氣地下街</div>
+          </div>
+          <span class="font-mono font-extrabold text-berry-600 shrink-0 ml-2">1803893183 →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- iOS Safari 加入主畫面引導條（僅在非獨立 App 模式的 iPhone/iPad 顯示） -->
-  <div id="ios-install-banner" class="hidden bg-amberwarm-400 text-sapporo-950 px-4 py-2.5 text-xs font-extrabold no-print">
+  <div id="ios-install-banner" class="hidden bg-berry-500 text-white px-4 py-2.5 text-xs font-extrabold no-print">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
       <span>📲 <strong>變成手機 App：</strong>點 Safari 底部「分享 ⬆️」→「加入主畫面」，離線也能查行程！</span>
-      <button type="button" onclick="dismissIosBanner()" class="shrink-0 px-2 py-0.5 rounded-lg bg-sapporo-950/15 hover:bg-sapporo-950/25 text-sapporo-950 font-extrabold">知道了</button>
+      <button type="button" onclick="dismissIosBanner()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-white font-extrabold">知道了</button>
     </div>
   </div>
 
   <!-- =========================================================
-       頂部札幌夜空藍儀表板（Hero Dashboard）
+       奶油手帳情侶風精簡頂部列（含右上常駐 SOS ＋ 3 顆快取膠囊）
        ========================================================= -->
-  <header class="relative overflow-hidden bg-gradient-to-br from-sapporo-950 via-sapporo-900 to-sapporo-800 text-white border-b-4 border-amberwarm-400 safe-top">
-    <!-- 細雪動畫畫布 -->
+  <header class="relative overflow-hidden bg-[#fffdf9] text-sapporo-900 border-b-2 border-dashed border-[#e6d5c1] safe-top">
+    <!-- 細雪花動畫畫布 -->
     <canvas id="snow-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- 冰晶藍與暖琥珀背景光暈 -->
-    <div class="absolute inset-0 pointer-events-none z-0"
-         style="background: radial-gradient(circle at 12% 18%, rgba(56,189,248,0.22), transparent 45%), radial-gradient(circle at 88% 12%, rgba(251,191,36,0.18), transparent 42%);">
-    </div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-5 sm:pt-7 sm:pb-8 relative z-10 space-y-4">
-      <!-- 頂部狀態列：日期 / 倒數 / 離線狀態 / 幣別 / LINE 匯出 -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-ice-400/20 text-ice-300 border border-ice-400/40">
-            ❄️ 12/03 – 12/08
-          </span>
-          <span id="countdown-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-rose-500/25 text-rose-200 border border-rose-400/45 font-mono">
-            ⏳ 計算倒數中...
-          </span>
-          <span id="offline-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">
-            🟢 連線中
-          </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-3.5 sm:pt-5 sm:pb-5 relative z-10 space-y-3">
+      <!-- 第一列：標題＆狀態 ＋ 右上角幣別／SOS 急救鈕 -->
+      <div class="flex items-start sm:items-center justify-between gap-2">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-berry-100 text-berry-600">
+              🧸 小羊排 ＆ 蝦寶獸
+            </span>
+            <span id="countdown-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#fff3e0] text-[#9b5b25] border border-[#f2d4ab] font-mono">
+              ⏳ 計算倒數中...
+            </span>
+            <span id="offline-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              🟢 連線中
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-sapporo-900 leading-snug">
+            北海道冬日手帳
+            <span class="hidden sm:inline sm:ml-2 text-base sm:text-xl font-bold text-[#9c7b60]">2026.12.03 – 12.08 六天五夜</span>
+          </h1>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 no-print">
-          <!-- Android PWA 一鍵安裝鈕（瀏覽器支援時顯示） -->
+        <div class="flex items-center gap-1.5 shrink-0 no-print">
           <button type="button" id="btn-pwa-install" onclick="triggerPwaInstall()"
-                  class="hidden items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 hover:bg-emerald-300 text-sapporo-950 transition shadow-sm">
-            📲 安裝 App
+                  class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 text-white shadow-sm">
+            📲 安裝
           </button>
 
-          <!-- 全頁幣別切換器 -->
-          <div class="inline-flex p-0.5 rounded-xl bg-white/10 border border-white/20 text-xs">
-            <button type="button" onclick="setCurrency('TWD')" id="btn-curr-TWD" class="px-2.5 py-1 rounded-lg font-extrabold transition">TWD</button>
-            <button type="button" onclick="setCurrency('JPY')" id="btn-curr-JPY" class="px-2.5 py-1 rounded-lg font-extrabold transition">JPY</button>
+          <!-- 幣別切換器 -->
+          <div class="inline-flex p-0.5 rounded-full bg-[#f4eae0] border border-[#e6d5c1] text-[11px]">
+            <button type="button" onclick="setCurrency('TWD')" id="btn-curr-TWD" class="px-2.5 py-1 rounded-full font-extrabold transition">TWD</button>
+            <button type="button" onclick="setCurrency('JPY')" id="btn-curr-JPY" class="px-2.5 py-1 rounded-full font-extrabold transition">JPY</button>
           </div>
 
-          <!-- 一鍵複製貼 LINE 給蝦寶獸 -->
+          <!-- 桌機貼 LINE 鈕 -->
           <button type="button" onclick="exportLineSummary()"
-                  class="inline-flex items-center gap-1 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold bg-amberwarm-400 hover:bg-amberwarm-300 text-sapporo-950 transition shadow-sm">
+                  class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#fff3e0] hover:bg-[#ffe4be] text-[#8c4f1d] border border-[#f2d4ab] transition">
             📤 貼 LINE
           </button>
 
-          <button type="button" onclick="window.print()" title="列印行程"
-                  class="hidden sm:inline-flex items-center justify-center px-2.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
-            🖨️
+          <!-- 常駐右上角 SOS 急救鈕（全站 1 秒按到！） -->
+          <button type="button" onclick="switchTab('emergency', true)"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#e05d68] hover:bg-[#cc4a55] text-white shadow-sm transition">
+            🆘 緊急
           </button>
         </div>
       </div>
 
-      <!-- 主標題 + 手機版快速按鈕列 -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
-        <div class="space-y-1 max-w-4xl">
-          <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-snug text-white">
-            北海道冬日終極實戰攻略
-            <span class="hidden sm:inline sm:ml-2 text-lg sm:text-2xl font-bold text-ice-300">2026.12.03 – 12.08 六天五夜</span>
-          </h1>
-          <p class="text-[11px] sm:text-sm text-slate-200/90 leading-relaxed">
-            4WD 自駕 × 5 晚 Agoda 全確認 × 滑雪裝備指南 × 帶廣輓曳賽馬 × 離線可用
-          </p>
-        </div>
-
-        <!-- 手機專屬快速操作列（收合/展開摘要 ＋ 今日直達） -->
-        <div class="flex items-center gap-2 md:hidden no-print">
-          <button type="button" id="btn-today-jump" onclick="jumpToToday()"
-                  class="hidden flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-ice-400 text-sapporo-950 shadow-sm text-center">
-            📍 看今天行程
-          </button>
-          <button type="button" id="btn-toggle-hero" onclick="toggleMobileHero()"
-                  class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-white/12 hover:bg-white/20 text-amberwarm-300 border border-white/20 transition text-center">
-            ▾ 展開航班・租車・Agoda 編號
-          </button>
-        </div>
-      </div>
-
-      <!-- 三欄精簡狀態摘要卡（手機預設可收合，桌機常駐展開） -->
-      <div id="hero-cards-wrap" class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <!-- 航班 -->
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 space-y-2 text-xs">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-ice-300">✈️ 往返航班（2 人）</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold text-[10px]">JR 37分零誤機</span>
-          </div>
-          <div class="flex items-center justify-between bg-sapporo-950/60 rounded-xl px-3 py-2 font-mono">
-            <span class="font-bold text-white">12/3 酷航 TR892</span>
-            <span class="text-ice-300 font-extrabold">12:15 → 17:00</span>
-          </div>
-          <div class="flex items-center justify-between bg-sapporo-950/60 rounded-xl px-3 py-2 font-mono">
-            <span class="font-bold text-white">12/8 泰亞航 FD243</span>
-            <span class="text-amberwarm-300 font-extrabold">14:00 → 17:55</span>
-          </div>
-        </div>
-
-        <!-- 4 天自駕 -->
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-amberwarm-300">🚙 4 天 4WD 自駕</span>
-            <div class="flex items-center gap-1.5 no-print">
-              <button type="button" onclick="copyText('札幌市東区北10条東3丁目', '已複製 World Net 札幌營業所地址')"
-                      class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-bold text-[10px] transition">
-                複製地址
-              </button>
-              <a href="https://maps.app.goo.gl/UxzqY9ekzLwKLU1H6" target="_blank" rel="noopener noreferrer"
-                 class="px-2 py-0.5 rounded bg-ice-400 hover:bg-ice-300 text-sapporo-950 font-extrabold text-[10px] transition">
-                導航 ↗
-              </a>
-            </div>
-          </div>
-          <div class="bg-sapporo-950/60 rounded-xl px-3 py-2 space-y-1">
-            <div class="font-extrabold text-white">World Net Rent-A-Car 札幌營業所</div>
-            <div class="text-slate-300 text-[11px]">📍 北 10 條東 3 丁目｜Yaris Cross 4WD＋雪胎＋全險＋ETC</div>
-            <div class="font-mono text-[11px] text-amberwarm-300 font-bold">取 12/4 09:00 ── 還 12/7 18:30（19:00 打烊）</div>
-          </div>
-        </div>
-
-        <!-- 住宿總覽（點擊可直接大字出示櫃檯或複製編號！） -->
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-3.5 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-extrabold text-emerald-300">🏨 5 晚住宿（點編號大字出示）</span>
-            <span id="hero-progress-pill" class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold text-[10px]">待辦 0%</span>
-          </div>
-          <div class="grid grid-cols-1 gap-1 text-[11px]">
-            <button type="button" onclick="openCheckinModal(0)" class="w-full flex justify-between items-center bg-sapporo-950/55 hover:bg-sapporo-950/85 rounded-lg px-2.5 py-1.5 gap-2 text-left transition">
-              <span class="truncate text-white font-semibold">12/3 MYSTAYS 札幌車站</span>
-              <span class="font-mono text-ice-300 shrink-0 underline decoration-ice-400/50">1801249938</span>
-            </button>
-            <button type="button" onclick="openCheckinModal(1)" class="w-full flex justify-between items-center bg-sapporo-950/55 hover:bg-sapporo-950/85 rounded-lg px-2.5 py-1.5 gap-2 text-left transition">
-              <span class="truncate text-white font-semibold">12/4 La Vista 富良野</span>
-              <span class="font-mono text-ice-300 shrink-0 underline decoration-ice-400/50">1803885400</span>
-            </button>
-            <button type="button" onclick="openCheckinModal(2)" class="w-full flex justify-between items-center bg-sapporo-950/55 hover:bg-sapporo-950/85 rounded-lg px-2.5 py-1.5 gap-2 text-left transition">
-              <span class="truncate text-amberwarm-300 font-semibold">12/5 十勝川觀月苑(一泊二食)</span>
-              <span class="font-mono text-amberwarm-200 shrink-0 underline decoration-amberwarm-300/50">1801240847</span>
-            </button>
-            <button type="button" onclick="openCheckinModal(3)" class="w-full flex justify-between items-center bg-sapporo-950/55 hover:bg-sapporo-950/85 rounded-lg px-2.5 py-1.5 gap-2 text-left transition">
-              <span class="truncate text-white font-semibold">12/6–8 ANA 皇冠假日(2晚)</span>
-              <span class="font-mono text-ice-300 shrink-0 underline decoration-ice-400/50">1803893183</span>
-            </button>
-          </div>
-        </div>
+      <!-- 第二列：頂部快取膠囊列（航班 / 租車 / 4間 Agoda 編號 / 今日行程） -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 no-print">
+        <button type="button" id="btn-today-jump" onclick="jumpToToday()"
+                class="hidden shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-berry-500 text-white shadow-sm">
+          📍 看今天
+        </button>
+        <button type="button" onclick="openQuickModal('quick-flight-modal')"
+                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#fcf7ef] hover:bg-[#fff3e0] text-sapporo-900 border border-[#e6d5c1] transition">
+          ✈️ 航班 TR892 / FD243
+        </button>
+        <button type="button" onclick="openQuickModal('quick-flight-modal')"
+                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#fcf7ef] hover:bg-[#fff3e0] text-sapporo-900 border border-[#e6d5c1] transition">
+          🚙 World Net 自駕＆導航
+        </button>
+        <button type="button" onclick="openQuickModal('quick-hotels-modal')"
+                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-berry-50 hover:bg-berry-100 text-berry-600 border border-berry-300/70 transition">
+          🏨 4 間 Agoda 編號
+        </button>
+        <span id="hero-progress-pill" class="shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          進度 0%
+        </span>
       </div>
     </div>
   </header>
@@ -385,35 +415,35 @@
   <!-- =========================================================
        桌機／平板版七大分頁固定導覽列（Sticky 7-Tab Navigation）
        ========================================================= -->
-  <nav id="main-tabbar" class="hidden md:block sticky top-0 z-40 sticky-glass shadow-sm no-print">
+  <nav id="main-tabbar" class="hidden md:block sticky top-0 z-40 sticky-glass no-print">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" onclick="switchTab('itinerary')" id="tab-btn-itinerary"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🗓️ 每日行程
         </button>
         <button type="button" onclick="switchTab('packing')" id="tab-btn-packing"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🎒 必帶物品
         </button>
         <button type="button" onclick="switchTab('gear')" id="tab-btn-gear"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🎿 滑雪裝備
         </button>
         <button type="button" onclick="switchTab('keiba')" id="tab-btn-keiba"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🐎 賽馬攻略
         </button>
         <button type="button" onclick="switchTab('map')" id="tab-btn-map"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🗺️ 地圖與口袋名單
         </button>
         <button type="button" onclick="switchTab('budget')" id="tab-btn-budget"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           ✅ 預訂與預算
         </button>
         <button type="button" onclick="switchTab('emergency')" id="tab-btn-emergency"
-                class="shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+                class="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition">
           🆘 緊急聯絡＆日文
         </button>
       </div>
@@ -430,7 +460,7 @@
          ======================================================= -->
     <section id="panel-itinerary" class="tab-panel space-y-4 sm:space-y-5 fade-in-up">
       <!-- 天數快速定位列（手機版置頂吸住，單手秒切天數！） -->
-      <div class="sticky top-0 md:static z-30 -mx-3.5 px-3.5 py-2.5 md:mx-0 md:p-4 bg-white/95 md:bg-white backdrop-blur-md md:rounded-2xl border-b md:border border-slate-200 md:shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
+      <div class="sticky top-0 md:static z-30 -mx-3.5 px-3.5 py-2.5 md:mx-0 md:p-3.5 bg-[#fffdf9]/95 md:bg-[#fffdf9] backdrop-blur-md md:rounded-3xl border-b-2 border-dashed md:border-2 md:border-solid border-[#e6d5c1] md:shadow-[0_4px_0_#efe3d3] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" onclick="setDayFilter('all')" id="df-all" class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold transition">全部 6 天</button>
           <button type="button" onclick="setDayFilter(1)" id="df-1" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition">D1 12/3</button>
@@ -1429,49 +1459,79 @@
     </section>
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 border-t border-slate-200">
-    北海道冬日終極實戰攻略｜2026.12.03 – 12.08 六天五夜 ・ 離線 PWA 手機版
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-[#9c7b60] border-t-2 border-dashed border-[#e6d5c1]">
+    🧸 小羊排 ＆ 蝦寶獸｜北海道冬日手帳 2026.12.03 – 12.08 ・ 離線 PWA 手機版
   </footer>
 
   <!-- =========================================================
-       手機專屬底部固定導覽列（單手拇指快速切換 7 分頁）
+       手機「🧰 更多」滑出式底部抽屜（Bottom Sheet）
+       ========================================================= -->
+  <div id="more-drawer" class="md:hidden fixed inset-0 z-[65] hidden items-end bg-sapporo-950/55 backdrop-blur-xs no-print" onclick="if(event.target===this) closeMoreDrawer()">
+    <div class="w-full rounded-t-[32px] bg-[#fffdf9] border-t-2 border-[#efe3d3] p-5 pb-8 safe-bottom shadow-2xl space-y-4 sheet-up">
+      <div class="w-12 h-1.5 rounded-full bg-[#e6d5c1] mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-extrabold text-sapporo-900">🧰 更多手帳工具</span>
+        <button type="button" onclick="closeMoreDrawer()" class="px-2.5 py-1 rounded-full bg-[#f4eae0] text-sapporo-900 text-xs font-extrabold">關閉</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-extrabold">
+        <button type="button" onclick="closeMoreDrawer(); switchTab('gear', true)"
+                class="p-3.5 rounded-2xl bg-ice-100/80 border-2 border-ice-200 text-sapporo-900 flex items-center gap-2.5 text-left transition active:scale-95">
+          <span class="text-xl">🎿</span>
+          <div><div>滑雪裝備</div><div class="text-[10px] font-bold text-ice-600">月寒掃貨清單</div></div>
+        </button>
+        <button type="button" onclick="closeMoreDrawer(); switchTab('keiba', true)"
+                class="p-3.5 rounded-2xl bg-[#fff3e0] border-2 border-[#f2d4ab] text-sapporo-900 flex items-center gap-2.5 text-left transition active:scale-95">
+          <span class="text-xl">🐎</span>
+          <div><div>帶廣賽馬</div><div class="text-[10px] font-bold text-[#9b5b25]">¥100 下注教學</div></div>
+        </button>
+        <button type="button" onclick="closeMoreDrawer(); exportLineSummary()"
+                class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-sapporo-900 flex items-center gap-2.5 text-left transition active:scale-95">
+          <span class="text-xl">📤</span>
+          <div><div>貼 LINE</div><div class="text-[10px] font-bold text-emerald-700">複製完整行程</div></div>
+        </button>
+        <button type="button" onclick="closeMoreDrawer(); exportSyncCode()"
+                class="p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-200 text-sapporo-900 flex items-center gap-2.5 text-left transition active:scale-95">
+          <span class="text-xl">🔄</span>
+          <div><div>雙人同步</div><div class="text-[10px] font-bold text-purple-700">複製同步備份碼</div></div>
+        </button>
+      </div>
+      <button type="button" onclick="closeMoreDrawer(); switchTab('emergency', true)"
+              class="w-full p-3.5 rounded-2xl bg-berry-100 border-2 border-berry-300 text-berry-600 flex items-center justify-between text-xs font-extrabold transition active:scale-95">
+        <span class="flex items-center gap-2"><span class="text-lg">🆘</span><span>緊急聯絡電話 ＆ 實戰日文求救大字卡</span></span>
+        <span>打開 →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       手機專屬底部固定導覽列（精簡 5 顆圓潤大按鈕）
        ========================================================= -->
   <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-50 bottom-nav-glass safe-bottom no-print">
-    <div class="grid grid-cols-7 px-1 pt-1.5 pb-1 gap-0.5">
+    <div class="grid grid-cols-5 px-2 pt-1.5 pb-1 gap-1">
       <button type="button" onclick="switchTab('itinerary', true)" id="mob-tab-itinerary"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🗓️</span>
-        <span class="text-[10px] font-extrabold mt-1">行程</span>
+              class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🗓️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">行程</span>
       </button>
       <button type="button" onclick="switchTab('packing', true)" id="mob-tab-packing"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🎒</span>
-        <span class="text-[10px] font-extrabold mt-1">必帶</span>
-      </button>
-      <button type="button" onclick="switchTab('gear', true)" id="mob-tab-gear"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🎿</span>
-        <span class="text-[10px] font-extrabold mt-1">裝備</span>
-      </button>
-      <button type="button" onclick="switchTab('keiba', true)" id="mob-tab-keiba"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🐎</span>
-        <span class="text-[10px] font-extrabold mt-1">賽馬</span>
+              class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🎒</span>
+        <span class="text-[10px] font-extrabold mt-0.5">必帶</span>
       </button>
       <button type="button" onclick="switchTab('map', true)" id="mob-tab-map"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🗺️</span>
-        <span class="text-[10px] font-extrabold mt-1">口袋</span>
+              class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🗺️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">口袋</span>
       </button>
       <button type="button" onclick="switchTab('budget', true)" id="mob-tab-budget"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">✅</span>
-        <span class="text-[10px] font-extrabold mt-1">預算</span>
+              class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">✅</span>
+        <span class="text-[10px] font-extrabold mt-0.5">預算</span>
       </button>
-      <button type="button" onclick="switchTab('emergency', true)" id="mob-tab-emergency"
-              class="flex flex-col items-center justify-center py-1.5 rounded-xl transition">
-        <span class="text-base leading-none">🆘</span>
-        <span class="text-[10px] font-extrabold mt-1">緊急</span>
+      <button type="button" onclick="openMoreDrawer()" id="mob-tab-more"
+              class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-lg leading-none">🧰</span>
+        <span class="text-[10px] font-extrabold mt-0.5">更多</span>
       </button>
     </div>
   </nav>
@@ -2252,10 +2312,10 @@
 
     let resetBookingConfirm = false;
     let resetPackConfirm = false;
-    let mobileHeroExpanded = false;
     let deferredInstallPrompt = null;
     let currentModalHotel = null;
     let currentModalJp = null;
+    const openMealDrawers = {};
 
     function getPersistPayload() {
       return {
@@ -2345,16 +2405,34 @@
     }
 
     /* -----------------------------------------------------------
-       6.5 手機專屬功能：收合 Hero、今日自動偵測、櫃檯大字出示卡
+       6.5 手機專屬功能：快查 Modal、底部更多抽屜、今日自動偵測、櫃檯大字出示卡
        ----------------------------------------------------------- */
-    function toggleMobileHero() {
-      mobileHeroExpanded = !mobileHeroExpanded;
-      const wrap = document.getElementById('hero-cards-wrap');
-      const btn = document.getElementById('btn-toggle-hero');
-      if (!wrap || !btn) return;
-      wrap.classList.toggle('hidden', !mobileHeroExpanded);
-      wrap.classList.toggle('grid', mobileHeroExpanded);
-      btn.textContent = mobileHeroExpanded ? '▴ 收合航班・租車・Agoda 編號' : '▾ 展開航班・租車・Agoda 編號';
+    function openQuickModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeQuickModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openMoreDrawer() {
+      const d = document.getElementById('more-drawer');
+      if (!d) return;
+      d.classList.remove('hidden');
+      d.classList.add('flex');
+    }
+
+    function closeMoreDrawer() {
+      const d = document.getElementById('more-drawer');
+      if (!d) return;
+      d.classList.add('hidden');
+      d.classList.remove('flex');
     }
 
     function getTripDayNumber() {
@@ -2409,7 +2487,7 @@
     }
 
     /* -----------------------------------------------------------
-       7. 分頁切換與頂部幣別控制（同步桌機＋手機底部導覽列）
+       7. 分頁切換與頂部幣別控制（同步桌機＋手機底部 5 顆導覽列）
        ----------------------------------------------------------- */
     function switchTab(tabKey, scrollToMain = false) {
       const valid = ['itinerary', 'packing', 'gear', 'keiba', 'map', 'budget', 'emergency'];
@@ -2420,31 +2498,35 @@
       valid.forEach(k => {
         const panel = document.getElementById(`panel-${k}`);
         const btn = document.getElementById(`tab-btn-${k}`);
-        const mobBtn = document.getElementById(`mob-tab-${k}`);
         if (panel) panel.classList.toggle('hidden', k !== tabKey);
         if (btn) {
           if (k === 'emergency') {
             btn.className = k === tabKey
-              ? 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-rose-600 text-white shadow-sm'
-              : 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-rose-700 bg-rose-50 hover:bg-rose-100';
+              ? 'shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition bg-[#e05d68] text-white shadow-sm'
+              : 'shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition text-[#c45660] bg-berry-100 hover:bg-berry-300/40';
           } else {
             btn.className = k === tabKey
-              ? 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sapporo-900 text-amberwarm-300 shadow-sm'
-              : 'shrink-0 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition text-slate-700 hover:bg-slate-100';
-          }
-        }
-        if (mobBtn) {
-          if (k === 'emergency') {
-            mobBtn.className = k === tabKey
-              ? 'flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-rose-500/30 text-rose-200 ring-1 ring-rose-400/70'
-              : 'flex flex-col items-center justify-center py-1.5 rounded-xl transition text-rose-300 hover:text-white';
-          } else {
-            mobBtn.className = k === tabKey
-              ? 'flex flex-col items-center justify-center py-1.5 rounded-xl transition bg-amberwarm-400/20 text-amberwarm-300 ring-1 ring-amberwarm-400/50'
-              : 'flex flex-col items-center justify-center py-1.5 rounded-xl transition text-slate-300 hover:text-white';
+              ? 'shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold transition bg-berry-500 text-white shadow-sm'
+              : 'shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition text-[#7c6049] hover:bg-[#f4eae0]';
           }
         }
       });
+
+      const primaryMobile = ['itinerary', 'packing', 'map', 'budget'];
+      primaryMobile.forEach(k => {
+        const mobBtn = document.getElementById(`mob-tab-${k}`);
+        if (!mobBtn) return;
+        mobBtn.className = k === tabKey
+          ? 'flex flex-col items-center justify-center py-1.5 rounded-2xl transition bg-berry-100 text-berry-600'
+          : 'flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-[#9c7b60] hover:text-sapporo-900';
+      });
+      const moreBtn = document.getElementById('mob-tab-more');
+      if (moreBtn) {
+        const inMore = ['gear', 'keiba', 'emergency'].includes(tabKey);
+        moreBtn.className = inMore
+          ? 'flex flex-col items-center justify-center py-1.5 rounded-2xl transition bg-berry-100 text-berry-600'
+          : 'flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-[#9c7b60] hover:text-sapporo-900';
+      }
 
       if (scrollToMain) {
         const mainEl = document.getElementById('main-content');
@@ -2457,8 +2539,8 @@
         const b = document.getElementById(`btn-curr-${c}`);
         if (!b) return;
         b.className = appState.currency === c
-          ? 'px-2.5 py-1 rounded-lg font-extrabold transition bg-amberwarm-400 text-sapporo-950 shadow-sm'
-          : 'px-2.5 py-1 rounded-lg font-bold transition text-slate-200 hover:text-white';
+          ? 'px-2.5 py-1 rounded-full font-extrabold transition bg-berry-500 text-white shadow-sm'
+          : 'px-2.5 py-1 rounded-full font-bold transition text-[#8c6e56] hover:text-sapporo-900';
       });
     }
 
@@ -2472,46 +2554,62 @@
     }
 
     /* -----------------------------------------------------------
-       8. 分頁 1：每日行程渲染與互動餐飲/模式選擇器
+       8. 分頁 1：每日行程渲染與折疊式一行餐飲選擇器
        ----------------------------------------------------------- */
+    function toggleMealDrawer(mealKey) {
+      openMealDrawers[mealKey] = !openMealDrawers[mealKey];
+      renderTimeline();
+    }
+
     function renderMealPicker(mealKey, title) {
       const options = MEAL_OPTIONS[mealKey] || [];
       const current = appState.meals[mealKey];
+      const picked = options.find(o => o.id === current) || options[0];
+      const isOpen = Boolean(openMealDrawers[mealKey]);
       const cols = options.length === 4 ? 'lg:grid-cols-4 sm:grid-cols-2' : options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2';
+      const shortTitle = title.replace(/（[^）]*）/g, '').trim();
       return `
-        <div class="rounded-2xl bg-amberwarm-50/80 border border-amberwarm-300/80 p-3.5 space-y-2.5 no-print">
-          <div class="flex flex-wrap items-center justify-between gap-1">
-            <span class="text-xs font-extrabold text-sapporo-900">${title}</span>
-            <span class="text-[11px] font-bold text-amberwarm-600">點選即自動存檔</span>
-          </div>
-          <div class="grid grid-cols-1 ${cols} gap-2">
-            ${options.map(opt => {
-              const active = current === opt.id;
-              return `
-                <button type="button" onclick="setMeal('${mealKey}', '${opt.id}')"
-                        class="text-left p-3 rounded-xl border-2 transition flex flex-col justify-between gap-1 ${
-                          active
-                            ? 'bg-sapporo-900 text-white border-sapporo-900 shadow-sm'
-                            : 'bg-white text-slate-800 border-slate-200 hover:border-amberwarm-400'
-                        }">
-                  <div>
-                    <div class="flex items-center justify-between gap-1">
-                      <span class="text-xs font-extrabold leading-snug">${opt.name}</span>
-                      ${active ? '<span class="text-amberwarm-300 text-xs shrink-0">✓</span>' : ''}
+        <div class="rounded-2xl bg-[#fff8ef] border-2 border-[#f2d4ab] p-3 space-y-2.5 no-print transition">
+          <button type="button" onclick="toggleMealDrawer('${mealKey}')" class="w-full flex items-center justify-between gap-2 text-left">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-[#9b5b25]">${shortTitle}</div>
+              <div class="text-xs sm:text-sm font-extrabold text-sapporo-900 truncate mt-0.5">✓ ${picked ? picked.name : ''}</div>
+            </div>
+            <span class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold ${isOpen ? 'bg-sapporo-900 text-white' : 'bg-white text-[#9b5b25] border border-[#f2d4ab]'}">
+              ${isOpen ? '收合 ▴' : `更換 ${options.length}選1 ▾`}
+            </span>
+          </button>
+          ${isOpen ? `
+            <div class="grid grid-cols-1 ${cols} gap-2 pt-2 border-t border-dashed border-[#f2d4ab]">
+              ${options.map(opt => {
+                const active = current === opt.id;
+                return `
+                  <button type="button" onclick="setMeal('${mealKey}', '${opt.id}')"
+                          class="text-left p-3 rounded-2xl border-2 transition flex flex-col justify-between gap-1 ${
+                            active
+                              ? 'bg-berry-500 text-white border-berry-500 shadow-sm'
+                              : 'bg-white text-sapporo-900 border-[#efe3d3] hover:border-berry-300'
+                          }">
+                    <div>
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-xs font-extrabold leading-snug">${opt.name}</span>
+                        ${active ? '<span class="text-white text-xs shrink-0">✓</span>' : ''}
+                      </div>
+                      <div class="text-[11px] font-bold mt-0.5 ${active ? 'text-[#fff3e0]' : 'text-berry-600'}">${opt.tag}</div>
                     </div>
-                    <div class="text-[11px] font-bold mt-0.5 ${active ? 'text-ice-300' : 'text-amberwarm-600'}">${opt.tag}</div>
-                  </div>
-                  <div class="text-[10px] leading-snug ${active ? 'text-slate-300' : 'text-slate-500'}">${opt.hours}</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
+                    <div class="text-[10px] leading-snug ${active ? 'text-white/90' : 'text-[#8c6e56]'}">${opt.hours}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
       `;
     }
 
     function setMeal(key, val) {
       appState.meals[key] = val;
+      openMealDrawers[key] = false;
       saveState();
       renderTimeline();
       const picked = getMeal(key);
@@ -2929,8 +3027,8 @@
         const b = document.getElementById(`df-${k}`);
         if (!b) return;
         b.className = appState.dayFilter === k
-          ? 'shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold transition bg-sapporo-900 text-amberwarm-300 shadow-sm'
-          : 'shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200';
+          ? 'shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition bg-berry-500 text-white shadow-sm'
+          : 'shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition bg-[#fffdf9] text-[#7c6049] border border-[#e6d5c1] hover:bg-[#f4eae0]';
       });
 
       const allDays = buildDaysData();
@@ -2938,21 +3036,21 @@
 
       document.getElementById('timeline-container').innerHTML = days.map(d => `
         <article id="day-card-${d.day}" class="snow-card rounded-3xl overflow-hidden">
-          <!-- 日期頂部深藍標題帶 -->
-          <div class="px-4 py-4 sm:px-6 sm:py-5 bg-gradient-to-r from-sapporo-900 via-sapporo-800 to-sapporo-900 text-white">
+          <!-- 日期頂部奶油手帳標題帶 -->
+          <div class="px-4 py-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#fff5e8] via-[#fffdf9] to-[#fceced]/60 border-b-2 border-dashed border-[#e6d5c1] text-sapporo-900">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2">
-                <span class="px-3 py-0.5 rounded-lg bg-amberwarm-400 text-sapporo-950 text-xs font-extrabold">DAY ${d.day}</span>
-                <span class="text-sm font-extrabold text-ice-300">${d.date}</span>
+                <span class="px-3 py-0.5 rounded-full bg-berry-500 text-white text-xs font-extrabold shadow-xs">DAY ${d.day}</span>
+                <span class="text-sm font-extrabold text-berry-600">${d.date}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-slate-100">${d.transport}</span>
+              <span class="px-3 py-0.5 rounded-full bg-white border border-[#e6d5c1] text-[11px] font-bold text-[#7c6049]">${d.transport}</span>
             </div>
-            <h3 class="text-base sm:text-xl font-extrabold leading-snug">${d.title}</h3>
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
-              <div class="text-xs text-slate-300">${d.stay}</div>
+            <h3 class="text-base sm:text-xl font-extrabold leading-snug text-sapporo-900">${d.title}</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <div class="text-xs font-semibold text-[#7c6049]">${d.stay}</div>
               ${d.hotelIdx !== null ? `
                 <button type="button" onclick="openCheckinModal(${d.hotelIdx})"
-                        class="px-2.5 py-1 rounded-lg bg-emerald-400/20 hover:bg-emerald-400/35 text-emerald-200 border border-emerald-400/40 text-[11px] font-extrabold transition no-print">
+                        class="px-3 py-1 rounded-full bg-berry-500 hover:bg-berry-600 text-white text-[11px] font-extrabold transition shadow-xs no-print">
                   🏨 出示訂房編號
                 </button>
               ` : ''}
@@ -2961,7 +3059,7 @@
 
           <div class="p-3.5 sm:p-6 space-y-4">
             ${d.urgentBanner ? `
-              <div class="rounded-2xl bg-rose-600 text-white px-4 py-3 text-xs sm:text-sm font-extrabold shadow-sm">
+              <div class="rounded-2xl bg-[#e05d68] text-white px-4 py-3 text-xs sm:text-sm font-extrabold shadow-sm">
                 ${d.urgentBanner}
               </div>
             ` : ''}
@@ -2969,71 +3067,75 @@
             ${d.customSwitcher || ''}
             ${(d.pickers || []).join('')}
 
-            <!-- 逐時卡片 -->
-            <div class="space-y-3">
+            <!-- 左側虛線垂直手帳時間軸 -->
+            <div class="relative pl-6 sm:pl-7 space-y-3.5">
+              <div class="absolute left-[9px] top-3 bottom-3 border-l-2 border-dashed border-[#dcc5ab]"></div>
               ${d.stops.map(s => {
                 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}`;
                 const safeQuery = escJsStr(s.query);
                 return `
-                  <div class="rounded-2xl p-3.5 sm:p-4 border transition ${
-                    s.isUrgent
-                      ? 'bg-rose-50/80 border-rose-300'
-                      : 'bg-snow-50/90 hover:bg-white border-slate-200 hover:border-ice-400/70'
-                  }">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <span class="px-2.5 py-0.5 rounded-lg bg-sapporo-900 text-white font-mono text-xs font-extrabold">${s.time}</span>
-                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${s.badgeCls}">${s.badge}</span>
+                  <div class="relative">
+                    <div class="absolute -left-[22px] sm:-left-[26px] top-4 w-3.5 h-3.5 rounded-full ${s.isUrgent ? 'bg-[#e05d68]' : 'bg-berry-500'} ring-4 ring-[#fffdf9] border-2 border-white shadow-xs"></div>
+                    <div class="rounded-2xl p-3.5 sm:p-4 border-2 transition ${
+                      s.isUrgent
+                        ? 'bg-berry-50 border-berry-300'
+                        : 'bg-[#fcf7ef]/75 hover:bg-white border-[#efe3d3] hover:border-berry-300/80'
+                    }">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                          <span class="font-mono text-xs font-extrabold ${s.isUrgent ? 'text-[#c45660]' : 'text-berry-600'}">${s.time}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${s.badgeCls}">${s.badge}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 no-print">
+                          <button type="button" onclick="copyText('${safeQuery}', '已複製地點：${safeQuery}')"
+                                  class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f4eae0] hover:bg-[#e6d5c1] text-sapporo-900 transition">
+                            📋 複製
+                          </button>
+                          <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
+                             class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-berry-500 hover:bg-berry-600 text-white transition">
+                            📍 導航 ↗
+                          </a>
+                        </div>
                       </div>
-                      <div class="flex items-center gap-1.5 no-print">
-                        <button type="button" onclick="copyText('${safeQuery}', '已複製地點：${safeQuery}')"
-                                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                          📋 複製
-                        </button>
-                        <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
-                           class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white hover:bg-sapporo-900 text-ice-600 hover:text-white border border-slate-200 transition">
-                          📍 導航 ↗
-                        </a>
-                      </div>
+
+                      <h4 class="text-sm sm:text-base font-extrabold text-sapporo-900 leading-snug mb-1">${s.title}</h4>
+                      <p class="text-xs sm:text-sm text-[#634a37] leading-relaxed">${s.desc}</p>
+
+                      ${typeof s.hotelIdx === 'number' ? `
+                        <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#e6d5c1] flex flex-wrap items-center gap-2 no-print">
+                          <button type="button" onclick="openCheckinModal(${s.hotelIdx})"
+                                  class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs">
+                            🏨 大字出示 Agoda 確認編號
+                          </button>
+                        </div>
+                      ` : ''}
+
+                      ${s.keibaActions ? `
+                        <div class="mt-3 pt-3 border-t border-dashed border-[#f2d4ab] flex flex-wrap items-center gap-2 no-print">
+                          <button type="button" onclick="switchTab('keiba', true);"
+                                  class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-sapporo-900 hover:bg-sapporo-800 text-[#fff3e0] transition shadow-xs">
+                            📖 展開完整賽馬攻略
+                          </button>
+                          <button type="button" onclick="copyText('124 621 473', '已複製帶廣競馬場 MapCode：124 621 473')"
+                                  class="px-3 py-2 rounded-full text-xs font-bold bg-white hover:bg-[#f4eae0] text-sapporo-900 border border-[#e6d5c1] transition">
+                            📋 MapCode：124 621 473
+                          </button>
+                          <a href="https://www.banei-keiba.or.jp/language/index_zh-tw.php" target="_blank" rel="noopener noreferrer"
+                             class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-berry-500 hover:bg-berry-600 text-white transition shadow-xs">
+                            🔗 官方繁中攻略 ↗
+                          </a>
+                        </div>
+                      ` : ''}
+
+                      ${s.gearAction ? `
+                        <div class="mt-3 pt-3 border-t border-dashed border-ice-200 flex flex-wrap items-center gap-2 no-print">
+                          <button type="button" onclick="switchTab('gear', true);"
+                                  class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-ice-500 hover:bg-ice-600 text-white transition shadow-xs">
+                            🎿 打開滑雪裝備選購指南
+                          </button>
+                        </div>
+                      ` : ''}
                     </div>
-
-                    <h4 class="text-sm sm:text-base font-extrabold text-sapporo-900 leading-snug mb-1">${s.title}</h4>
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.desc}</p>
-
-                    ${typeof s.hotelIdx === 'number' ? `
-                      <div class="mt-2.5 pt-2.5 border-t border-emerald-200/70 flex flex-wrap items-center gap-2 no-print">
-                        <button type="button" onclick="openCheckinModal(${s.hotelIdx})"
-                                class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
-                          🏨 大字出示 Agoda 確認編號
-                        </button>
-                      </div>
-                    ` : ''}
-
-                    ${s.keibaActions ? `
-                      <div class="mt-3 pt-3 border-t border-amberwarm-200 flex flex-wrap items-center gap-2 no-print">
-                        <button type="button" onclick="switchTab('keiba', true);"
-                                class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sapporo-900 hover:bg-sapporo-800 text-amberwarm-300 transition shadow-sm">
-                          📖 展開完整賽馬攻略
-                        </button>
-                        <button type="button" onclick="copyText('124 621 473', '已複製帶廣競馬場 MapCode：124 621 473')"
-                                class="px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition">
-                          📋 MapCode：124 621 473
-                        </button>
-                        <a href="https://www.banei-keiba.or.jp/language/index_zh-tw.php" target="_blank" rel="noopener noreferrer"
-                           class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amberwarm-400 hover:bg-amberwarm-300 text-sapporo-950 transition shadow-sm">
-                          🔗 官方繁中攻略 ↗
-                        </a>
-                      </div>
-                    ` : ''}
-
-                    ${s.gearAction ? `
-                      <div class="mt-3 pt-3 border-t border-purple-200 flex flex-wrap items-center gap-2 no-print">
-                        <button type="button" onclick="switchTab('gear', true);"
-                                class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sapporo-900 hover:bg-sapporo-800 text-ice-300 transition shadow-sm">
-                          🎿 打開滑雪裝備選購指南
-                        </button>
-                      </div>
-                    ` : ''}
                   </div>
                 `;
               }).join('')}
@@ -3562,19 +3664,19 @@
 
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="togglePack('${item.id}', 'p1')"
-                      class="flex-1 sm:flex-none px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                      class="flex-1 sm:flex-none px-3.5 py-2 rounded-full border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
                         item.p1
-                          ? 'bg-sky-600 border-sky-600 text-white shadow-sm'
-                          : 'bg-sky-50/60 border-sky-200 text-sky-900 hover:border-sky-400'
+                          ? 'bg-ice-500 border-ice-500 text-white shadow-xs'
+                          : 'bg-ice-100/70 border-ice-200 text-sapporo-900 hover:border-ice-400'
                       }">
                 <span>${item.p1 ? '☑' : '☐'}</span>
                 <span>👨 ${escHtml(n1)}</span>
               </button>
               <button type="button" onclick="togglePack('${item.id}', 'p2')"
-                      class="flex-1 sm:flex-none px-3 py-2 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
+                      class="flex-1 sm:flex-none px-3.5 py-2 rounded-full border-2 text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${
                         item.p2
-                          ? 'bg-rose-600 border-rose-600 text-white shadow-sm'
-                          : 'bg-rose-50/60 border-rose-200 text-rose-900 hover:border-rose-400'
+                          ? 'bg-berry-500 border-berry-500 text-white shadow-xs'
+                          : 'bg-berry-100/70 border-berry-300/60 text-sapporo-900 hover:border-berry-400'
                       }">
                 <span>${item.p2 ? '☑' : '☐'}</span>
                 <span>👩 ${escHtml(n2)}</span>
@@ -4148,7 +4250,7 @@
         for (const f of flakes) {
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+          ctx.fillStyle = `rgba(217, 108, 117, ${f.a * 0.45})`;
           ctx.fill();
           f.y += f.vy;
           f.x += f.vx;
@@ -4169,14 +4271,14 @@
       const badge = document.getElementById('offline-status-badge');
       if (!badge) return;
       if (!navigator.onLine) {
-        badge.textContent = '📡 離線模式（快取中）';
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amberwarm-400/25 text-amberwarm-200 border border-amberwarm-400/45';
+        badge.textContent = '📡 離線快取中';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#fff3e0] text-[#9b5b25] border border-[#f2d4ab]';
       } else if (swReady) {
-        badge.textContent = '🟢 離線已就緒';
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35';
+        badge.textContent = '🟢 離線就緒';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
       } else {
         badge.textContent = '🟢 連線中';
-        badge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35';
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
       }
     }
 

@@ -1,12 +1,12 @@
 {
-  "name": "北海道冬日實戰攻略 2026",
-  "short_name": "北海道攻略",
-  "description": "2026.12.03–12.08 六天五夜北海道 4WD 自駕・手稻滑雪・帶廣賽馬・訂房預算全能 App",
+  "name": "小羊排＆蝦寶獸 北海道冬日手帳",
+  "short_name": "北海道手帳",
+  "description": "2026.12.03–12.08 六天五夜北海道 4WD 自駕・手稻滑雪・帶廣賽馬・雙人必帶與緊急求救手帳",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08142b",
-  "theme_color": "#08142b",
+  "background_color": "#fcf7ef",
+  "theme_color": "#fffdf9",
   "lang": "zh-Hant",
   "icons": [
     {

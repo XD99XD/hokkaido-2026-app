@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hokkaido-2026-pwa-v2';
+const CACHE_NAME = 'hokkaido-2026-pwa-v3';
 
 const LOCAL_ASSETS = [
   './',
@@ -13,7 +13,7 @@ const LOCAL_ASSETS = [
 // 離線預快取外部樣式資源（確保在北海道郊區/JR隧道無網路時版面依然完整）
 const CDN_PRECACHE = [
   'https://cdn.tailwindcss.com',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap'
 ];
 
 self.addEventListener('install', (event) => {
